@@ -11,6 +11,7 @@ import { Toaster } from 'react-hot-toast'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 import { AxiosInterceptor } from './components/AxiosInterceptor';
 import { SocketConnection } from './utils/SocketConnection';
+import { LoadingComponent } from './components';
 
 
 const root = ReactDOM.createRoot(
@@ -25,15 +26,9 @@ root.render(
           <Toaster position="top-center" reverseOrder={false} />
         <SocketConnection />
         <AxiosInterceptor>
-          <Suspense fallback={
-            <div role="status" className="flex min-h-screen items-center justify-center bg-[#111111] text-sm text-gray-400">
-              화면을 불러오는 중...
-            </div>
-          }>
-
-
-          <App />
-          </Suspense>
+          <Suspense fallback={<LoadingComponent />}>
+  <LoadingComponent />
+</Suspense>
         </AxiosInterceptor>
       </BrowserRouter>
     </RecoilRoot>
