@@ -79,6 +79,9 @@ Actually i study and work part time as a trainer now, and i or members was incon
 ### 🗓️ 2026년 9월
 - 컴포넌트 안에 있던 API 로직을 custom hook으로 분리 (채팅, 캘린더, 바디체크, 로그인 등)
 - 일부 UI 수정
+
+-----
+
 ### ✨ Page
 - MainPage(QR Code)
    - improved QR code performance and stability for faster scanning and connection between trainers and members.
