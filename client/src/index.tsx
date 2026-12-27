@@ -27,8 +27,8 @@ root.render(
         <SocketConnection />
         <AxiosInterceptor>
           <Suspense fallback={<LoadingComponent />}>
-  <LoadingComponent />
-</Suspense>
+            <App />
+          </Suspense>
         </AxiosInterceptor>
       </BrowserRouter>
     </RecoilRoot>

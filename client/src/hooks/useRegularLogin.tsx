@@ -27,9 +27,6 @@ interface RegularLoginResponse {
 }
 
 const regularLogin = async ({ email, password, role }: RegularLoginParams) => {
-    console.log('logoin', email)
-    const baseURL = process.env.REACT_APP_API_URL
-console.log('base', baseURL)
     const res = await axiosInstance.post<RegularLoginResponse>(`/user/login/regular`, {
         email, password, role
     }, { withCredentials: true })
