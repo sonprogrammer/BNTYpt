@@ -1,4 +1,4 @@
-> 마지막 업데이트: 2026년 10월
+> 🆕 **최근 업데이트 (2026.10)**: QR 체크인 개선, 카카오 로그인 방식 변경, 새로고침 시 로그인 유지, 노트 화면 분리 ([자세히 보기](#update))
 
 # BNTY (Be Next To You) 
  communication between member and trainer. <br /><br />
