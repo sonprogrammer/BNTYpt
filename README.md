@@ -1,3 +1,5 @@
+> 마지막 업데이트: 2026년 10월
+
 # BNTY (Be Next To You) 
  communication between member and trainer. <br /><br />
  
@@ -63,6 +65,20 @@ Actually i study and work part time as a trainer now, and i or members was incon
 
 
 ## Update
+### 🗓️ 2026년 10월
+- QR 체크인
+  - 트레이너와 처음 연결할 때와 PT 체크인을 구분해, 연결만 할 때는 PT 횟수가 차감되지 않도록 수정
+  - 체크인하면 남은 PT 횟수가 화면에 바로 반영되도록 개선
+  - QR 스캔 화면 디자인 변경
+- 로그인 & 인증
+  - 카카오 로그인을 Kakao JavaScript SDK 방식으로 변경
+  - 새로고침해도 로그인이 유지되도록 세션 복원 추가 (JWT access / refresh token)
+  - API와 채팅 소켓이 토큰으로 사용자를 확인하도록 변경
+- 노트
+  - 트레이너용 화면과 회원용 화면으로 분리
+### 🗓️ 2026년 9월
+- 컴포넌트 안에 있던 API 로직을 custom hook으로 분리 (채팅, 캘린더, 바디체크, 로그인 등)
+- 일부 UI 수정
 ### ✨ Page
 - MainPage(QR Code)
    - improved QR code performance and stability for faster scanning and connection between trainers and members.
