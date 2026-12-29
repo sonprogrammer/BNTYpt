@@ -1,5 +1,6 @@
 import { ChatMessagesSkeleton } from '../../components/ChatRoomComponent/ChatMessagesSkeleton'
-import { StyledContainer, StyledMessageBox, StyledSendEl, Styledupper } from '../../components/ChatRoomComponent/style'
+import { MessageBox } from '../../components/ChatRoomComponent/MessageBox'
+import { StyledContainer, StyledSendEl, Styledupper } from '../../components/ChatRoomComponent/style'
 import { StyledContent } from './style'
 
 const ChatRoomPageSkeleton = () => {
@@ -7,9 +8,9 @@ const ChatRoomPageSkeleton = () => {
     <StyledContent>
       <StyledContainer>
         <Styledupper />
-        <StyledMessageBox>
+        <MessageBox>
           <ChatMessagesSkeleton />
-        </StyledMessageBox>
+        </MessageBox>
         <StyledSendEl>
           <div className="input-wrapper" />
         </StyledSendEl>

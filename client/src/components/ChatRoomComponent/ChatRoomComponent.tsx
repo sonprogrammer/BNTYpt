@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { StyledArrow, StyledContainer, StyledMessage, StyledMessageBox, StyledPlus, StyledSendEl, Styledupper } from './style'
+import { StyledArrow, StyledContainer, StyledMessage, StyledPlus, StyledSendEl, Styledupper } from './style'
 import { SendHorizontal, Image as ImageIcon, MessageSquareText, ArrowLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
@@ -12,6 +12,7 @@ import { useChatRealtime } from '../../hooks/useChatRealtime';
 import { useSendChatMsg } from '../../hooks/useSendChatMsg';
 import { userState } from '../../state/userState';
 import { ChatMessagesSkeleton } from './ChatMessagesSkeleton';
+import { MessageBox } from './MessageBox';
 
 
 
@@ -99,7 +100,7 @@ const ChatRoomComponent = () => {
                 <h2>{room?.opponentName}</h2>
             </Styledupper>
 
-            <StyledMessageBox>
+            <MessageBox>
                 {isRoomPending || isMsgPending ? (
                     <ChatMessagesSkeleton />
                 ) : messages.length > 0 ? (
@@ -128,7 +129,7 @@ const ChatRoomComponent = () => {
                     </div>
                 )}
                 <div ref={messageBoxRef} />
-            </StyledMessageBox>
+            </MessageBox>
 
             <StyledSendEl>
                 <StyledPlus type="button" aria-label="사진 보내기" onClick={handlePlusClick}>

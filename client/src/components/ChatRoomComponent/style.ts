@@ -16,13 +16,17 @@ export const StyledArrow = styled.div`
 `;
 
 export const StyledMessageBox = styled.div`
-    ${tw`flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overflow-x-hidden bg-bg px-4 py-4 sm:px-8`}
+    ${tw`flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overflow-x-hidden bg-bg`}
    
     &::-webkit-scrollbar { width: 4px; }
     &::-webkit-scrollbar-thumb { ${tw`rounded-full bg-raised`} }
+`;
+
+export const StyledMessages = styled.div`
+    ${tw`flex min-h-full shrink-0 flex-col gap-2.5 px-4 py-4 sm:px-8`}
 
     .empty {
-        ${tw`flex h-full flex-col items-center justify-center gap-4 text-center text-lg text-chalk-muted`}
+        ${tw`flex flex-1 flex-col items-center justify-center gap-4 text-center text-lg text-chalk-muted`}
     }
 `;
 
