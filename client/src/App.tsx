@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { lazy } from 'react'
 import './App.css'
-import { LoadingComponent, NotFoundComponent } from './components'
+import { LoadingComponent, NotFoundComponent, RotateNoticeComponent } from './components'
 import { PageLoader } from './components/PageLoader'
 import { LandingPage } from './pages/LandingPage'
 import { LayoutPage } from './pages/LayoutPage'
@@ -44,6 +44,7 @@ function App() {
   return (
     <>
     <KakaoInitializer />
+    <RotateNoticeComponent />
       <Routes>
         <Route path='/' element={<LandingPage />} />
         
