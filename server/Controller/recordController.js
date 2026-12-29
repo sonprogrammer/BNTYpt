@@ -1,6 +1,7 @@
 const regularUser = require("../Models/regularUserModel");
 const kakaoUser = require("../Models/kakaoUserModel");
 const Record = require("../Models/recordModel");
+const ChatRoom = require("../Models/chatModel");
 const mongoose = require("mongoose");
 
 const createRecord = async (req, res) => {
@@ -8,8 +9,24 @@ const createRecord = async (req, res) => {
   if (!userId) {
     return res.status(401).json({ message: "login required", success: false });
   }
+  if (req.user.role !== "trainer") {
+    return res
+      .status(403)
+      .json({ message: "접근 권한이 없습니다.", success: false });
+  }
   try {
     const { text, title, images, memberId } = req.body;
+    if (typeof memberId !== "string" || !mongoose.isValidObjectId(memberId)) {
+      return res
+        .status(400)
+        .json({ message: "유효하지 않은 회원 ID입니다.", success: false });
+    }
+    const relationship = await ChatRoom.exists({ trainerId: userId, memberId });
+    if (!relationship) {
+      return res
+        .status(403)
+        .json({ message: "연결된 회원이 아닙니다.", success: false });
+    }
     let user = await regularUser.findById(userId);
     if (!user) {
       user = await kakaoUser.findById(userId);
@@ -112,7 +129,7 @@ const deleteMemberRecords = async (req, res) => {
   }
 
   try {
-    const note = await Record.findOne({ _id: noteId });
+    const note = await Record.findOne({ _id: noteId, trainerId: userId });
     if (!note) {
       return res.status(404).json({ success: false, message: "not found" });
     }
@@ -147,7 +164,7 @@ const editMemberRecords = async (req, res) => {
   }
 
   try {
-    const note = await Record.findOne({ _id: noteId });
+    const note = await Record.findOne({ _id: noteId, trainerId: userId });
     if (!note) {
       return res.status(404).json({ success: false, message: "not found" });
     }
