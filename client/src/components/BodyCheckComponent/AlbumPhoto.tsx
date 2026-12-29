@@ -1,6 +1,6 @@
 import { MouseEventHandler } from 'react'
 import { format, isThisYear, isValid } from 'date-fns'
-import { Expand } from 'lucide-react'
+import { Expand, Images } from 'lucide-react'
 import type { BodyCheckPhoto } from '../../hooks/useGetBodyCheckPhotos'
 import { Button } from '../ui/Button'
 import { StyledAlbumPhoto } from './style'
@@ -15,7 +15,7 @@ interface AlbumPhotoProps {
   onDelete: MouseEventHandler<HTMLButtonElement>
 }
 
-const getOptimizedImageUrl = (url: string, width: number) => {
+export const getOptimizedImageUrl = (url: string, width: number) => {
   if (!url || !url.includes('cloudinary.com')) return url || '/notfound.png';
   return url.replace('/upload/', `/upload/f_auto,q_auto,w_${width}/`);
 }
@@ -33,12 +33,18 @@ export function AlbumPhoto({ photo, date, imageWidth, selected, onSelect, onView
       />
       <div className="photo">
         <img
-          src={getOptimizedImageUrl(photo.imageUrl, imageWidth)}
+          src={getOptimizedImageUrl(photo.images[0], imageWidth)}
           alt=""
           onError={(e) => { e.currentTarget.src = '/notfound.png'; }}
           loading="lazy"
           decoding="async"
         />
+        {photo.images.length > 1 && (
+          <span className="count">
+            <Images size={16} aria-hidden="true" />
+            {photo.images.length}장
+          </span>
+        )}
         {selected && (
           <Button variant="danger" className="delete" onClick={onDelete}>
             삭제

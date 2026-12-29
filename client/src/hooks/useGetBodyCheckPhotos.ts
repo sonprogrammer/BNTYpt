@@ -15,7 +15,7 @@ interface BodyCheckRes {
   posts: BodyCheckPost[]
 }
 export interface BodyCheckPhoto {
-  imageUrl: string;
+  images: string[];
   uploadTime: string;
   text: string;
   imageId: string;
@@ -25,7 +25,7 @@ export interface BodyCheckPhoto {
 const getBodyCheckPhotos = async (): Promise<BodyCheckPhoto[]> => {
   const res = await axiosInstance.get<BodyCheckRes>('/posts/user')
   return res.data.posts.map(post => ({
-    imageUrl: post.images[0],
+    images: post.images,
     uploadTime: dayjs(post.date).format('YYYY-MM-DD'),
     text: post.text,
     imageId: post._id

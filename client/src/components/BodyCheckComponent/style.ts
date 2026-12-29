@@ -25,6 +25,11 @@ export const StyledAlbumPhoto = styled.figure`
     ${tw`absolute inset-0 h-full w-full object-cover`}
   }
 
+  .count {
+    ${tw`absolute left-2 top-2 flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-small font-semibold text-chalk`}
+    background: rgb(23 24 28 / 0.8);
+  }
+
   .view {
     ${tw`absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-xl text-chalk transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk motion-reduce:transition-none`}
     background: rgb(23 24 28 / 0.8);
