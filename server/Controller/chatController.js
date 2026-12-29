@@ -364,6 +364,15 @@ const getPtCount = async (req, res) => {
   }
 
   try {
+    const isAllowed =
+      userId === memberId ||
+      (await ChatRoom.exists({ trainerId: userId, memberId }));
+
+    if (!isAllowed) {
+      return res
+        .status(403)
+        .json({ success: false, message: "본인과 담당 트레이너만 볼 수 있습니다." });
+    }
     const [regularUserData, kakaoUserData] = await Promise.all([
       regularUser.findOne({ _id: memberId }),
       kakaoUser.findOne({ _id: memberId }),
