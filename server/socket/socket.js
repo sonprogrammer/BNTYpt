@@ -48,7 +48,10 @@ const chatSocket = (io) => {
             return {
               ...room,
               opponentName,
-              lastMessage: lastMsg?.message || null,
+              lastMessage:
+                lastMsg?.message ||
+                (lastMsg?.type === "media" ? "사진을 보냈어요" : null),
+              updatedAt: lastMsg?.timestamp ?? room.createdAt,
               unRead: !!isUnread,
             };
           }),

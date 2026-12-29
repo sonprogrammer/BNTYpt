@@ -25,6 +25,7 @@ export interface ChatRoom {
 interface ReceiveMsg {
     chatRoomId: string;
     text: string;
+    type?: 'text' | 'media'
     readBy: string[]
     createdAt?: string
     timestamp?: string
@@ -62,7 +63,7 @@ export function useChatRooms() {
                     const isRead = msg.readBy?.includes(userId) ?? false
                     return {
                         ...room,
-                        lastMessage: msg.text,
+                        lastMessage: msg.text || (msg.type === 'media' ? '사진을 보냈어요' : undefined),
                         unRead: !isRead,
                         updatedAt: msg.timestamp ?? room.updatedAt
                     }
