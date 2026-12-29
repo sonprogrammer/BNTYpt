@@ -111,15 +111,18 @@ const ChatRoomComponent = () => {
                                     {message.readBy?.some(id => id !== user?.objectId) ? '' : '1'}
                                 </span>
                             )}
-                            {message.type === 'media' ? (
-                                <div className="media">
-                                    <img src={message.data} alt="보낸 사진" />
-                                </div>
-                            ) : (
-                                <div className="bubble">
-                                    <p>{message.text}</p>
-                                </div>
-                            )}
+                            <div className="content">
+                                {message.type === 'media' && (
+                                    <div className="media">
+                                        <img src={message.data} alt="보낸 사진" />
+                                    </div>
+                                )}
+                                {message.text?.trim() && (
+                                    <div className="bubble">
+                                        <p>{message.text}</p>
+                                    </div>
+                                )}
+                            </div>
                         </StyledMessage>
                     ))
                 ) : (

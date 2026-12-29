@@ -35,6 +35,11 @@ export const StyledMessage = styled.div<{ $isMine: boolean }>`
     max-width: min(84%, 520px);
     align-self: ${({ $isMine }) => ($isMine ? 'flex-end' : 'flex-start')};
 
+    .content {
+        ${tw`flex min-w-0 flex-col gap-1.5`}
+        align-items: ${({ $isMine }) => ($isMine ? 'flex-end' : 'flex-start')};
+    }
+
     .bubble {
         ${tw`min-w-0 max-w-full rounded-2xl px-4 py-2.5 text-body`}
         background: ${({ $isMine }) => ($isMine ? 'var(--text)' : 'var(--surface)')};
