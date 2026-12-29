@@ -17,6 +17,8 @@ const findMyRoom = async (chatRoomId, userId) => {
 const chatSocket = (io) => {
   io.on("connection", (socket) => {
     const userId = String(socket.data.user.id);
+    socket.join(userId);
+
     socket.on("getChatRooms", async () => {
       try {
         const rooms = await ChatRoom.find({
@@ -98,7 +100,9 @@ const chatSocket = (io) => {
           chatRoomId: String(room._id),
           timestamp: message.timestamp,
         };
-        socket.to(String(room._id)).emit("receiveMessage", payload);
+        socket
+          .to([room.memberId, room.trainerId])
+          .emit("receiveMessage", payload);
       } catch (error) {
         console.error(error);
         socket.emit("chatError", { message: "메시지 전송 실패" });
