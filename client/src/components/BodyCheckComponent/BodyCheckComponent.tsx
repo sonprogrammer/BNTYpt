@@ -4,10 +4,10 @@ import { Camera } from 'lucide-react'
 import toast from 'react-hot-toast'
 import useDeletePhoto from '../../hooks/useDeletePhoto'
 import { useGetBodyCheckPhotos, type BodyCheckPhoto } from '../../hooks/useGetBodyCheckPhotos'
+import DeleteModal from '../DeleteModalComponent/DeleteModalComponent'
 import { Button } from '../ui/Button'
 import { AlbumPhoto } from './AlbumPhoto'
 import { AlbumSkeleton } from './AlbumSkeleton'
-import { DeletePhotoModal } from './DeletePhotoModal'
 import { PhotoViewerSheet } from './PhotoViewerSheet'
 import { StyledAlbumGrid } from './style'
 
@@ -65,8 +65,9 @@ function BodyCheckComponent({ onAddPhoto }: { onAddPhoto: () => void }) {
       </StyledAlbumGrid>
       <PhotoViewerSheet photo={viewingPhoto} onClose={() => setViewingPhoto(null)} />
       {deletingPhoto && (
-        <DeletePhotoModal
-          photoCount={deletingPhoto.images.length}
+        <DeleteModal
+          title={deletingPhoto.images.length > 1 ? `사진 ${deletingPhoto.images.length}장을 삭제할까요?` : '사진을 삭제할까요?'}
+          description="삭제한 사진은 되돌릴 수 없어요."
           isDeleting={deleteMutation.isPending}
           onConfirm={() => handleDelete(deletingPhoto.imageId)}
           onCancel={() => setDeletingPhoto(null)}

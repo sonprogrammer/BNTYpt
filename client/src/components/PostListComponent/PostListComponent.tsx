@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import DeleteModal from '../DeleteModalComponent/DeleteModalComponent';
 import { PostItemComponent } from '../PostItemComponent';
 import useDeleteNote from '../../hooks/useDeleteNote';
 import { useRecoilValue } from 'recoil';
@@ -32,6 +33,7 @@ const getOptimizedImageUrl = (url: string) => {
 
 const PostListComponent = ({ eachMember }: PostListProps) => {
   const [modalOpen, setModalOpen] = useState<boolean>(false)
+  const [deleteModalOpen, setDeleteModalOpen] = useState<boolean>(false)
   const [selectedPost, setSelectedPost] = useState<Post | null>(null)
   const [editMode, setEditMode] = useState<boolean>(false)
   const [editTitle, setEditTitle] = useState<string>('')
@@ -66,6 +68,7 @@ const PostListComponent = ({ eachMember }: PostListProps) => {
       deletMutation.mutate(noteId, {
         onSuccess: () => {
           toast.success('수업 노트를 삭제했어요.')
+          setDeleteModalOpen(false)
           setModalOpen(false)
         }
       })
@@ -85,7 +88,7 @@ const PostListComponent = ({ eachMember }: PostListProps) => {
         onSuccess: (res) => {
           setSelectedPost(res.note)
           setEditMode(false)
-          toast.success('수업 노트를 저장했어요.')
+          toast.success('수업 노트를 수정했어요.')
         },
       }
     )
@@ -114,7 +117,7 @@ const PostListComponent = ({ eachMember }: PostListProps) => {
             </StyledPostActions>
           ) : currentUserRole === 'trainer' && (
             <StyledPostActions>
-              <Button variant="danger" onClick={() => handleDelete(selectedPost._id)}>삭제하기</Button>
+              <Button variant="danger" onClick={() => setDeleteModalOpen(true)}>삭제하기</Button>
               <Button variant="secondary" onClick={handleEdit}>수정하기</Button>
             </StyledPostActions>
           )}
@@ -137,6 +140,16 @@ const PostListComponent = ({ eachMember }: PostListProps) => {
             ))}
           </StyledPostDetail>
         </Sheet>
+      )}
+
+      {deleteModalOpen && selectedPost && (
+        <DeleteModal
+          title="수업 노트를 삭제할까요?"
+          description="회원에게도 보이지 않게 되고, 되돌릴 수 없어요."
+          isDeleting={deletMutation.isPending}
+          onConfirm={() => handleDelete(selectedPost._id)}
+          onCancel={() => setDeleteModalOpen(false)}
+        />
       )}
     </>
   )
