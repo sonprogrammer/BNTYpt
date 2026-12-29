@@ -1,98 +1,47 @@
-import styled, { keyframes } from "styled-components";
-import tw from "twin.macro";
-
-const fadeIn = keyframes`
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-`;
+import styled from 'styled-components'
+import tw from 'twin.macro'
+import { StyledPostGrid } from '../PostListComponent/style'
 
 export const StyledNoteContainer = styled.div`
-    ${tw`w-[90%] md:w-[85%] max-w-[800px] mx-auto h-full flex flex-col pt-4 pb-10`}
-    
-    .content-area {
-        ${tw`flex-1 mt-6`}
-        animation: ${fadeIn} 0.5s ease-out; 
+    ${tw`w-full px-4 pb-8 pt-2 sm:px-8 sm:pb-10`}
+`
+
+export const StyledMemberTabs = styled.div`
+    ${tw`-mx-4 mb-4 flex gap-x-6 overflow-x-auto border-b border-line px-4 sm:-mx-8 sm:mb-5 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0`}
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
     }
-`;
+`
 
-export const StyledMembersGroup = styled.section`
-    ${tw`w-full mb-4`}
-    .label {
-        ${tw`text-xs font-black text-gray-500 mb-3 uppercase tracking-widest`}
+export const StyledMember = styled.button`
+    ${tw`
+        min-h-12 min-w-11 shrink-0 text-[17px] font-semibold text-chalk-muted
+        transition-colors duration-[160ms] ease-out hover:text-chalk motion-reduce:transition-none
+        focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk
+    `}
+    outline-offset: -2px;
+
+    &[aria-pressed='true'] {
+        ${tw`font-extrabold text-chalk`}
+        box-shadow: inset 0 -3px 0 var(--logo);
     }
-    .member-list {
-        ${tw`flex gap-3 overflow-x-auto pb-2`}
-        &::-webkit-scrollbar { height: 4px; }
-        &::-webkit-scrollbar-thumb { ${tw`bg-white/10 rounded-full`} }
-    }
-`;
+`
 
-export const StyledMember = styled.button<{ active?: boolean }>`
-    ${tw`
-        px-4 py-2 rounded-xl text-sm font-bold flex-shrink-0
-        transition-all duration-200 border
-    `}
-    ${({ active }) => active 
-        ? tw`bg-red-700 border-red-600 text-white shadow-lg shadow-red-900/30` 
-        : tw`bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:text-white`
-    }
-`;
+export const StyledMemberSkeleton = styled(StyledMemberTabs)`
+    ${tw`animate-pulse overflow-hidden motion-reduce:animate-none`}
 
-export const StyledRecordBtn = styled.button`
-    ${tw`
-        w-full py-4 mt-2
-        bg-white/5 border border-dashed border-white/20
-        text-white font-bold rounded-2xl
-        transition-all
-    `}
-    &:hover{
-        ${tw`
-            text-red-500
-            border-red-700/50 
-            bg-white/10
-            `}
-    }
-    &:active{
-        ${tw` scale-95`}
-    }
-`;
+    .member { ${tw`my-3 h-6 w-14 shrink-0 rounded bg-raised`} }
+`
 
-export const StyledNavText = styled.section`
-    ${tw`
-        mt-20 text-center
-        text-lg font-medium text-gray-600
-        animate-pulse
-    `}
-`;
+export const StyledNoteSkeletonGrid = styled(StyledPostGrid)`
+    ${tw`animate-pulse motion-reduce:animate-none`}
 
-export const StyledNothing = styled.div`
-    ${tw`
-        h-[60vh] flex flex-col justify-center items-center
-        font-bold text-xl text-gray-700
-    `}
-`;
-
-export const StyledPostBox = styled.div`
-    ${tw`
-        fixed inset-0 z-[300]
-        flex items-center justify-center
-        bg-black/80 backdrop-blur-sm
-    `}
-`;
-
-export const StyledPostForm = styled.div`
-    ${tw`
-        bg-[#1a1a1a] p-6 pt-10
-        rounded-[2rem] w-[90%] max-w-[500px]
-        border border-white/10 shadow-2xl
-        relative
-    `}
-`;
-
-export const StyledClose = styled.div`
-    ${tw`
-        absolute right-6 top-6
-        text-gray-500 hover:text-white
-        cursor-pointer transition-colors
-    `}
-`;
+    li { ${tw`overflow-hidden rounded-3xl bg-surface`} }
+    .photo { ${tw`bg-raised`} aspect-ratio: 16 / 9; }
+    .content { ${tw`flex flex-col gap-2.5 px-5 pb-6 pt-5`} }
+    .date { ${tw`h-4 w-28 rounded bg-raised`} }
+    .title { ${tw`h-6 w-3/4 rounded bg-raised`} }
+    .text { ${tw`h-11 rounded bg-raised`} }
+`

@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import { StyledBackLink, StyledContainer, StyledEmoji, StyledText, StyledSubText } from './style'
+import { Button } from '../ui/Button'
+import { StyledBrandLogo } from '../ui/style'
+import { StyledContainer, StyledText, StyledSubText } from './style'
 
 const NotFoundComponent = () => {
   const navigate = useNavigate()
@@ -10,10 +12,10 @@ const NotFoundComponent = () => {
   
   return (
     <StyledContainer>
-      <StyledEmoji>🚫</StyledEmoji>
-      <StyledText>Page <span>Not Found</span></StyledText>
-      <StyledSubText>요청하신 페이지가 존재하지 않거나 이동되었을 수 있습니다.</StyledSubText>
-      <StyledBackLink onClick={handleGoBack}>Go Back</StyledBackLink>
+      <StyledBrandLogo>BNTY</StyledBrandLogo>
+      <StyledText>페이지를 찾을 수 없어요</StyledText>
+      <StyledSubText>주소가 바뀌었거나 없는 페이지예요.</StyledSubText>
+      <Button onClick={handleGoBack}>이전 화면으로</Button>
     </StyledContainer>
   )
 }

@@ -1,9 +1,12 @@
 /* eslint-disable */
-import { Suspense, lazy } from 'react'
+import { lazy } from 'react'
 import './App.css'
-import { NotFoundComponent } from './components'
+import { LoadingComponent, NotFoundComponent } from './components'
+import { PageLoader } from './components/PageLoader'
+import { LandingPage } from './pages/LandingPage'
+import { LayoutPage } from './pages/LayoutPage'
 import { Route, Routes } from 'react-router-dom'
-import { BodyCheckPageSkeleton, CalendarPageSkeleton, ChatPageSkeleton, ChatRoomPageSkeleton, LandingPageSplash, MainPageSkeleton, NotePageSkeleton } from './skeleton';
+import { BodyCheckPageSkeleton, CalendarPageSkeleton, ChatPageSkeleton, ChatRoomPageSkeleton, MainPageSkeleton, NotePageSkeleton } from './skeleton';
 import { KakaoInitializer } from './components/KakaoLogin/KakaoInitializer';
 
 
@@ -12,14 +15,6 @@ import { KakaoInitializer } from './components/KakaoLogin/KakaoInitializer';
 
 
 
-
-const LandingPage = lazy(() =>
-  new Promise<{ default: React.ComponentType<any> }>(resolve => {
-    setTimeout(() => {
-      import('./pages/LandingPage').then(module => resolve({ default: module.LandingPage }));
-    }, 1000); // 1초 지연
-  })
-);
 
 export const KakaoCallbackPage = lazy(() => 
   import('./pages/KakaoCallback').then(module => ({default: module.KakaoCallbackPage}))
@@ -32,9 +27,6 @@ export const BodyCheckPage = lazy(() =>
 );
 export const CalendarPage = lazy(() =>
   import('./pages/CalendarPage').then(module => ({ default: module.CalendarPage }))
-);
-export const LayoutPage = lazy(() =>
-  import('./pages/LayoutPage').then(module => ({ default: module.LayoutPage }))
 );
 export const ChatPage = lazy(() =>
   import('./pages/ChatPage').then(module => ({ default: module.ChatPage }))
@@ -53,46 +45,46 @@ function App() {
     <>
     <KakaoInitializer />
       <Routes>
-        <Route path='/' element={
-          <Suspense fallback={<LandingPageSplash />}>
-            <LandingPage />
-          </Suspense>
-        } />
+        <Route path='/' element={<LandingPage />} />
         
 
         <Route path='*' element={<NotFoundComponent />} />
-        <Route path='/callback' element={<KakaoCallbackPage />} />
+        <Route path='/callback' element={
+          <PageLoader skeleton={<LoadingComponent message="카카오 로그인 중이에요. 곧 BNTY로 이동할게요." />}>
+            <KakaoCallbackPage />
+          </PageLoader>
+        } />
 
         <Route element={<LayoutPage />}>
           <Route path='/browse' element={
-            <Suspense fallback={<MainPageSkeleton />}>
+            <PageLoader skeleton={<MainPageSkeleton />}>
               <MainPage />
-            </Suspense>
+            </PageLoader>
           } />
           <Route path='/bodycheck' element={
-            <Suspense fallback={<BodyCheckPageSkeleton />}>
+            <PageLoader skeleton={<BodyCheckPageSkeleton />}>
               <BodyCheckPage />
-            </Suspense>
+            </PageLoader>
           } />
           <Route path='/calendar' element={
-            <Suspense fallback={<CalendarPageSkeleton />}>
+            <PageLoader skeleton={<CalendarPageSkeleton />}>
               <CalendarPage />
-            </Suspense>
+            </PageLoader>
           } />
           <Route path='/chat' element={
-            <Suspense fallback={<ChatPageSkeleton />}>
+            <PageLoader skeleton={<ChatPageSkeleton />}>
               <ChatPage />
-            </Suspense>
+            </PageLoader>
           } />
           <Route path='/chat/:userId' element={
-            <Suspense fallback={<ChatRoomPageSkeleton />}>
+            <PageLoader skeleton={<ChatRoomPageSkeleton />}>
               <ChatRoomPage />
-            </Suspense>
+            </PageLoader>
           } />
           <Route path='/note' element={
-            <Suspense fallback={<NotePageSkeleton />}>
+            <PageLoader skeleton={<NotePageSkeleton />}>
               <NotePage />
-            </Suspense>
+            </PageLoader>
           } />
         </Route>
       </Routes>

@@ -2,86 +2,86 @@ import styled from "styled-components";
 import tw from "twin.macro";
 
 export const StyledContainer = styled.div`
-    ${tw`w-full h-full flex flex-col bg-gray-950`}
+    ${tw`flex h-full w-full flex-col bg-bg text-chalk`}
 `;
 
 export const Styledupper = styled.div`
-    ${tw`
-        flex items-center justify-center
-        py-4 px-6 border-b border-white/5
-        bg-gray-950 z-10
-    `}
-    h2 { ${tw`text-lg font-bold text-white tracking-tight`} }
+    ${tw`relative flex min-h-14 shrink-0 items-center justify-center px-4 sm:min-h-[72px]`}
+    h2 { ${tw`max-w-[70%] truncate text-heading`} }
 `;
 
 export const StyledArrow = styled.div`
-    ${tw`absolute left-6 text-gray-400 hover:text-white transition-colors cursor-pointer`}
+    ${tw`absolute left-2 text-chalk-muted transition-colors sm:left-5 hover:text-chalk motion-reduce:transition-none`}
+    a { ${tw`flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk`} }
 `;
 
 export const StyledMessageBox = styled.div`
-    ${tw`
-        flex flex-col flex-1
-        overflow-y-auto overflow-x-hidden
-        px-4 py-6 space-y-4
-        bg-gray-950
-    `}
+    ${tw`flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overflow-x-hidden bg-bg px-4 py-4 sm:px-8`}
    
     &::-webkit-scrollbar { width: 4px; }
-    &::-webkit-scrollbar-thumb { ${tw`bg-gray-800 rounded-full`} }
+    &::-webkit-scrollbar-thumb { ${tw`rounded-full bg-raised`} }
+
+    .empty {
+        ${tw`flex h-full flex-col items-center justify-center gap-4 text-center text-lg text-chalk-muted`}
+    }
 `;
 
-export const StyledMessage = styled.div<{ isMine: boolean }>`
-    ${tw`flex flex-col relative max-w-[80%]`}
-    align-self: ${({ isMine }) => (isMine ? 'flex-end' : 'flex-start')};
+export const StyledMessage = styled.div<{ $isMine: boolean }>`
+    ${tw`flex max-w-full items-end gap-2`}
+    max-width: min(84%, 520px);
+    align-self: ${({ $isMine }) => ($isMine ? 'flex-end' : 'flex-start')};
 
     .bubble {
-        ${tw`p-3 px-4 rounded-2xl text-sm leading-relaxed shadow-sm`}
-        ${({ isMine }) => (isMine 
-            ? tw`bg-red-700 text-white rounded-tr-none` 
-            : tw`bg-white/10 text-gray-100 rounded-tl-none`
-        )}
+        ${tw`min-w-0 max-w-full rounded-2xl px-4 py-2.5 text-body`}
+        background: ${({ $isMine }) => ($isMine ? 'var(--text)' : 'var(--surface)')};
+        color: ${({ $isMine }) => ($isMine ? 'var(--bg)' : 'var(--text)')};
+        overflow-wrap: anywhere;
+
+        p { ${tw`m-0 whitespace-pre-wrap`} }
+    }
+
+    .media {
+        ${tw`max-w-[280px] overflow-hidden rounded-2xl`}
+
+        img { ${tw`block h-auto max-h-[60dvh] max-w-full object-contain`} }
     }
 
     .status {
-        ${tw`absolute bottom-0 text-[10px] font-bold text-red-500`}
-        ${({ isMine }) => (isMine ? 'left: -15px;' : 'right: -15px;')}
+        ${tw`shrink-0 pb-1 text-[14px] font-semibold text-accent`}
     }
 `;
 
 export const StyledSendEl = styled.div`
-    ${tw`
-        flex items-center gap-3
-        p-4 bg-gray-900/50 backdrop-blur-md
-        border-t border-white/5
-    `}
+    ${tw`flex shrink-0 items-center gap-2 bg-bg px-3 pt-2 sm:px-8`}
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
 
     .input-wrapper {
-        ${tw`relative flex-1 flex items-center bg-white/5 border border-white/10 rounded-2xl`}
+        ${tw`relative flex h-[52px] min-w-0 flex-1 items-center rounded-xl bg-surface`}
         
         input {
-            ${tw`w-full p-3 px-4 bg-transparent text-white outline-none text-sm placeholder:text-gray-600`}
+            ${tw`h-full w-full bg-transparent rounded-xl px-4 text-body text-chalk placeholder:text-chalk-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-control`}
         }
     }
 
     .preview-overlay {
-        ${tw`absolute -top-20 left-0 p-2 bg-gray-800 rounded-xl shadow-2xl flex items-center border border-white/10`}
-        img { ${tw`w-12 h-12 object-cover rounded-lg`} }
-        button { ${tw`ml-2 text-gray-400 hover:text-white px-1`} }
+        ${tw`absolute bottom-full left-0 mb-2 flex items-center rounded-2xl bg-raised p-2`}
+        img { ${tw`h-16 w-16 rounded-xl object-cover`} }
+        button { ${tw`ml-1 flex h-11 w-11 items-center justify-center rounded-xl text-chalk hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk`} }
     }
 
     .send-btn {
-        ${tw`
-            w-11 h-11 flex items-center justify-center
-            bg-red-700 text-white rounded-xl
-            hover:bg-red-600 transition-all active:scale-95
-        `}
+        ${tw`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk disabled:opacity-60 motion-reduce:transition-none`}
     }
 `;
 
-export const StyledPlus = styled.div`
-    ${tw`
-        text-gray-400 text-xl
-        hover:text-white transition-colors
-        cursor-pointer p-1
-    `}
+export const StyledPlus = styled.button`
+    ${tw`flex h-[52px] w-11 shrink-0 items-center justify-center rounded-xl text-chalk-muted transition-colors hover:bg-raised hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk motion-reduce:transition-none`}
+`;
+
+export const StyledMessagesSkeleton = styled.div`
+    ${tw`flex animate-pulse flex-col gap-2.5 motion-reduce:animate-none`}
+
+    div { ${tw`h-11 w-3/5 rounded-2xl bg-surface`} }
+    .mine { ${tw`w-1/2 self-end bg-raised`} }
+    .long { ${tw`h-[76px] w-3/4`} }
 `;

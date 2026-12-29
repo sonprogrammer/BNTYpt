@@ -1,30 +1,20 @@
-import styled from "styled-components";
-import tw from "twin.macro";
-
+import styled from 'styled-components'
+import tw from 'twin.macro'
 
 export const StyledContainer = styled.div`
-    ${tw`
-       w-full
-       h-screen
-       flex
-       flex-col
-       bg-black
-    `}
-`
-export const StyledOutlet = styled.div`
-    ${tw`
-        flex-1
-        overflow-auto
-        bg-gray-950
-        text-gray-100
-    `}
+  ${tw`grid w-full bg-bg text-chalk`}
+  height: 100dvh;
+  grid-template: 'brand' auto 'content' minmax(0, 1fr) 'nav' auto / minmax(0, 1fr);
+
+  @media (min-width: 1024px) {
+    grid-template:
+      'brand brand' auto
+      'nav content' minmax(0, 1fr)
+      'logout content' auto / 208px minmax(0, 1fr);
+  }
 `
 
-export const StyledMenus = styled.div`
-    ${tw`
-        
-        w-full
-        bg-gray-950
-        border-t border-white/5
-    `}
+export const StyledOutlet = styled.main`
+  ${tw`min-w-0 overflow-auto`}
+  grid-area: content;
 `

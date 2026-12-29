@@ -1,82 +1,108 @@
-import tw from "twin.macro";
-import styled from "styled-components";
+import styled from 'styled-components'
+import tw from 'twin.macro'
 
-export const StyledContainer = styled.div`
-  ${tw`w-full min-h-full p-4 md:p-8`}
-`;
+export const StyledAlbumGrid = styled.div`
+  ${tw`grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6`}
 
-export const StyledNothing = styled.div`
-  ${tw`
-    w-full h-[60vh]
-    flex flex-col justify-center items-center
-    text-center text-gray-600 font-medium
-    leading-relaxed
-  `}
-`;
-
-export const StyledImgContainer = styled.div`
-  ${tw`
-    grid gap-6 md:gap-8
-    grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-    w-full max-w-[1200px] mx-auto
-  `}
-`;
-
-export const StyledBox = styled.div`
-  ${tw`
-    flex flex-col
-    bg-[#1e1e1e]
-    rounded-[2rem]
-    overflow-hidden
-    border border-white/5
-    transition-all duration-300
-    cursor-pointer
-    relative
-  `}
-  
-  &:hover {
-    ${tw`translate-y-[-8px] border-red-900/50`}
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  > :first-child {
+    ${tw`col-span-2 sm:row-span-2`}
   }
-`;
+`
 
-export const ImageWrapper = styled.div`
-  ${tw`relative w-full aspect-square overflow-hidden bg-black flex items-center justify-center`}
-  
+export const StyledAlbumPhoto = styled.figure`
+  ${tw`relative isolate flex min-w-0 flex-col`}
+
+  .select {
+    ${tw`absolute inset-0 z-10 w-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk`}
+  }
+
+  .photo {
+    ${tw`relative overflow-hidden rounded-2xl bg-surface`}
+    aspect-ratio: 4 / 5;
+  }
+
+  .photo img {
+    ${tw`absolute inset-0 h-full w-full object-cover`}
+  }
+
+  .view {
+    ${tw`absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-xl text-chalk transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-chalk motion-reduce:transition-none`}
+    background: rgb(23 24 28 / 0.8);
+  }
+
+  .view:hover {
+    ${tw`bg-bg`}
+  }
+
+  .delete {
+    ${tw`absolute bottom-2 right-2 z-20 bg-bg`}
+  }
+
+  figcaption {
+    ${tw`flex min-w-0 flex-col px-0.5 pt-2`}
+  }
+
+  .text {
+    ${tw`truncate text-body font-semibold`}
+  }
+
+  time {
+    ${tw`text-small text-chalk-muted`}
+  }
+
+  &:first-child {
+    .photo {
+      ${tw`rounded-3xl sm:flex-auto`}
+    }
+
+    .text {
+      ${tw`text-lg font-bold`}
+    }
+  }
+
+  @media (max-width: 639px) {
+    &:first-child .photo {
+      aspect-ratio: 1;
+    }
+  }
+`
+
+export const StyledPhotoSkeleton = styled.div`
+  ${tw`flex animate-pulse flex-col motion-reduce:animate-none`}
+
+  .photo {
+    ${tw`rounded-2xl bg-raised`}
+    aspect-ratio: 4 / 5;
+  }
+
+  .text {
+    ${tw`mt-3 h-10 w-2/3 rounded bg-surface`}
+  }
+
+  &:first-child .photo {
+    ${tw`rounded-3xl sm:flex-auto`}
+  }
+
+  @media (max-width: 639px) {
+    &:first-child .photo {
+      aspect-ratio: 1;
+    }
+  }
+`
+
+export const StyledPhotoViewer = styled.div`
+  ${tw`flex flex-col items-center gap-3`}
+
   img {
-    ${tw`w-full h-full object-cover transition-all duration-500`}
+    ${tw`max-w-full rounded-2xl object-contain`}
+    max-height: 70dvh;
   }
 
-  ${StyledBox}:hover & img {
-    ${tw`scale-110 brightness-75`}
+  p {
+    ${tw`w-full text-body font-semibold`}
   }
-`;
 
-export const StyledDelete = styled.button`
-  ${tw`
-    absolute inset-0 m-auto
-    w-16 h-16
-    flex items-center justify-center
-    bg-red-600/80 text-white text-2xl
-    rounded-full backdrop-blur-sm
-    transition-all duration-200
-    hover:bg-red-500 hover:scale-110
-    z-20
-  `}
-`;
-
-export const StyledTitle = styled.p`
-  ${tw`
-    w-full text-center py-4 px-2
-    text-white font-bold text-lg
-    truncate
-  `}
-`;
-
-export const StyledText = styled.p`
-  ${tw`
-    w-full text-center py-3
-    text-gray-500 text-xs font-mono
-    border-t border-white/5
-  `}
-`;
+  time {
+    ${tw`w-full text-small text-chalk-muted`}
+  }
+`

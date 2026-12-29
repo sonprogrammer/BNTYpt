@@ -1,19 +1,18 @@
 
 import { LogoComponent, NavbarComponent } from '../../components'
-import { Outlet } from 'react-router-dom'
-import { StyledContainer, StyledMenus, StyledOutlet } from './style'
+import { Outlet, useMatch } from 'react-router-dom'
+import { StyledContainer, StyledOutlet } from './style'
 
 function LayoutPage() {
-  return (
+  const isChatRoom = Boolean(useMatch('/chat/:userId'))
 
+  return (
     <StyledContainer>
       <LogoComponent />
-      <StyledOutlet className='hi'>
+      <NavbarComponent hideOnMobile={isChatRoom} />
+      <StyledOutlet>
         <Outlet />
       </StyledOutlet>
-      <StyledMenus>
-        <NavbarComponent />
-      </StyledMenus>
     </StyledContainer>
   )
 }

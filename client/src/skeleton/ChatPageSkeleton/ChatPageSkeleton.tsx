@@ -1,15 +1,15 @@
-import { Skeleton } from '@mui/material'
-import React from 'react'
+import { ChatListSkeleton } from '../../components/ChattingBoxComponent/ChatListSkeleton'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { StyledContent } from './style'
 
 const ChatPageSkeleton = () => {
   return (
-    <div className='flex flex-col gap-2 p-5'>
-      <Skeleton variant='rectangular' height={120}/>
-      <Skeleton variant='rectangular' height={120}/>
-      <Skeleton variant='rectangular' height={120}/>
-      <Skeleton variant='rectangular' height={120}/>
-      <Skeleton variant='rectangular' height={120}/>
-    </div>
+    <>
+      <PageHeading title="채팅" />
+      <StyledContent>
+        <ChatListSkeleton />
+      </StyledContent>
+    </>
   )
 }
 

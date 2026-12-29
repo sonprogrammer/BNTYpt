@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
-import { StyledBox, StyledContainer, StyledLoginBtn,StyledKakaoLoginBtn, StyledLoginInput, StyledRadios, StyledSignUpBtn } from './style'
+import { StyledActions, StyledBox, StyledContainer, StyledHeading, StyledKakaoLoginBtn, StyledSignUpGuide } from './style'
+import { RolePicker } from './RolePicker'
 import SignupComponent from './SignupComponent';
 import toast from 'react-hot-toast'
+import { Button } from '../ui/Button'
+import { Field } from '../ui/Field'
 import { useKakaoLogin } from '../../hooks/useKakaoLogin';
 import { useRegularLogin } from '../../hooks/useRegularLogin';
 
@@ -39,7 +42,7 @@ const LandingComponent = () => {
             return
         }
         handleKakaoLogin()
-        
+
     }
 
     const handleLogin = async () => {
@@ -56,52 +59,37 @@ const LandingComponent = () => {
             password,
             role: selectedRole
         })
-        
+
     }
 
     return (
-        <StyledContainer className='con'>
+        <StyledContainer>
             {
                 signup ? (
                     <SignupComponent />
                 )
                     : (
 
-                        <StyledBox className='box'>
-                            <h1>BNTY</h1>
-                            <StyledLoginInput>
-                                <input type="email" placeholder='ID' value={email} onChange={(e) => setEmail(e.target.value)} />
-                                <input type="password" placeholder='PASSWORD' value={password} onChange={(e) => setPassword(e.target.value)} />
-                            </StyledLoginInput>
-                            <StyledRadios>
-                                <label style={{
-                                    backgroundColor: selectedRole === 'trainer' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255,255,255,0.05)',
-                                    borderColor: selectedRole === 'trainer' ? '#ef4444' : 'rgba(255,255,255,0.1)',
-                                    color: selectedRole === 'trainer' ? '#ef4444' : '#666'
-                                }}>
-                                    <input type="radio" name='role' value='trainer' onChange={handleRadioChage} />
-                                    Trainer
-                                </label>
-                                <label style={{
-                                    backgroundColor: selectedRole === 'member' ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255,255,255,0.05)',
-                                    borderColor: selectedRole === 'member' ? '#3b82f6' : 'rgba(255,255,255,0.1)',
-                                    color: selectedRole === 'member' ? '#3b82f6' : '#666'
-                                }}>
-                                    <input type="radio" name='role' value='member' onChange={handleRadioChage} />
-                                    Member
-                                </label>
-                            </StyledRadios>
-
-                            <div className="flex flex-col gap-3 w-full items-center">
-
-                                <StyledLoginBtn disabled={!selectedRole} onClick={handleLogin}>로그인</StyledLoginBtn>
-                                <StyledKakaoLoginBtn type="button"  onClick={handleKakao}>
+                        <StyledBox>
+                            <StyledHeading>
+                                <h2>로그인</h2>
+                            </StyledHeading>
+                            <Field label="아이디">
+                                <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+                            </Field>
+                            <Field label="비밀번호">
+                                <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                            </Field>
+                            <RolePicker selectedRole={selectedRole} onChange={handleRadioChage} />
+                            <StyledActions>
+                                <Button disabled={!selectedRole} onClick={handleLogin}>로그인</Button>
+                                <StyledKakaoLoginBtn type="button" onClick={handleKakao}>
                                     카카오 로그인
                                 </StyledKakaoLoginBtn>
-                                
-
-                            </div>
-                            <StyledSignUpBtn onClick={hanldeSignup}>신규 회원이신가요? 가입하기</StyledSignUpBtn>
+                            </StyledActions>
+                            <StyledSignUpGuide>
+                                신규 회원이신가요? <button type="button" onClick={hanldeSignup}>가입하기</button>
+                            </StyledSignUpGuide>
                         </StyledBox>
                     )
             }

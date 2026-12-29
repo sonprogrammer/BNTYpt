@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { StyledContainer, StyledTrainerBox } from './style'
+import { ScanLine } from 'lucide-react'
 import { useQrCheckIn } from '../../hooks/useQrCheckIn';
 import { QrReader } from './QrReader';
 import { createPortal } from 'react-dom';
+import { Button } from '../ui/Button';
+import { StyledQrBox } from './style';
 
 const QRCodeCanvas = lazy(() => import('qrcode.react').then(module => ({ default: module.QRCodeCanvas })))
-// const StyledQrReader = lazy(() => import('./style').then(module => ({ default: module.StyledQrReader })))
 interface QrcodeComponentProps {
     role: string | null;
 }
@@ -37,39 +38,35 @@ const QrcodeComponent = ({ role }: QrcodeComponentProps) => {
 
 
     return (
-        <StyledContainer className='hi'>
-            <Suspense fallback={<div className="py-4 text-center text-sm text-gray-400">QR 모듈 로딩 중...</div>}>
-                {role === 'trainer' ? (
-                    <StyledTrainerBox>
+        <>
+            {role === 'trainer' ? (
+                <StyledQrBox>
+                    <Suspense fallback={<p role="status">QR을 불러오고 있어요.</p>}>
                         {user.role === 'trainer' && user.objectId ? (
-                            <QRCodeCanvas value={user.objectId} />
+                            <QRCodeCanvas value={user.objectId} size={272} style={{ width: '100%', height: '100%' }} role="img" aria-label="수업 체크인 QR 코드" />
                         ) : (
-                            <p className="text-sm text-gray-400">로그인 정보를 확인해주세요.</p>
+                            <p>로그인 정보를 확인해 주세요.</p>
                         )}
+                    </Suspense>
+                </StyledQrBox>
+            ) : role === 'member' ? (
+                <Button variant="dark" onClick={openCamera}>
+                    <ScanLine size={20} aria-hidden="true" />
+                    QR 스캔하기
+                </Button>
+            ) : null}
 
-                    </StyledTrainerBox>
-                ) : role === 'member' ? (
-                    <button
-                        type="button"
-                        onClick={openCamera}
-                        className="flex w-full items-center justify-center gap-3 rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-500"
-                    >
-                        QR 코드 스캔
-                    </button>
-                ) : null}
-
-                {role === 'member' && isCameraOpen && createPortal(
-                    <QrReader
-                        closeCamera={closeCamera}
-                        isScanning={isScanning}
-                        handleResult={handleResult}
-                        handleQrError={handleQrError}
-                        videoConstraints={videoConstraints}
-                    />,
-                    document.body
-                )}
-            </Suspense>
-        </StyledContainer>
+            {role === 'member' && isCameraOpen && createPortal(
+                <QrReader
+                    closeCamera={closeCamera}
+                    isScanning={isScanning}
+                    handleResult={handleResult}
+                    handleQrError={handleQrError}
+                    videoConstraints={videoConstraints}
+                />,
+                document.body
+            )}
+        </>
     )
 }
 

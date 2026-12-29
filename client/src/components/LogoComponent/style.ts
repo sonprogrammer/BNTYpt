@@ -1,55 +1,19 @@
-import styled from "styled-components"
-import tw from "twin.macro"
+import styled from 'styled-components'
+import tw from 'twin.macro'
+import { Link } from 'react-router-dom'
 
-export const StyledTitle = styled.div`
-    ${tw`
-        flex justify-center items-center
-        w-full py-4
-        bg-gray-950 
-        border-b border-white/5 
-        relative
-        z-50
-    `}
+export const BrandHeader = styled.header`
+  ${tw`grid h-16 items-center border-b border-line-strong bg-surface px-4 sm:px-8 lg:flex lg:px-7`}
+  grid-area: brand;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+`
 
-    h1 {
-        ${tw`
-            text-red-700
-            text-[48px] md:text-[56px]
-            font-black tracking-tighter
-            transition-all duration-300
-        `}
-        font-family : "rippedFont";
-        filter: drop-shadow(0 0 10px rgba(185, 28, 28, 0.3));
-        
-        &:hover {
-            ${tw`text-red-600`}
-        }
-    }
+export const LogoLink = styled(Link)`
+  ${tw`col-start-2 row-start-1 inline-flex min-h-11 items-center rounded text-[32px] leading-none text-logo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk`}
+  font-family: 'rippedFont', sans-serif;
+`
 
-    .logout-icon {
-        ${tw`
-            absolute right-6 md:right-10
-            text-xl md:text-2xl
-            text-gray-600
-            transition-all duration-300
-            cursor-pointer
-        `}
-        
-        &:hover {
-            ${tw`text-red-600 scale-110`}
-            filter: drop-shadow(0 0 8px rgba(185, 28, 28, 0.5));
-        }
-    }
-
-    @media(max-width: 380px){
-        ${tw`py-3`}
-        h1 { ${tw`text-[38px]`} }
-        .logout-icon { ${tw`right-4 text-xl`} }
-    }
-`;
-
-export const StyledLogoutModal = styled.div`
-    ${tw`
-        flex justify-center items-center
-    `}
-`;
+export const DesktopLogout = styled.div`
+  ${tw`border-r border-t border-line bg-bar p-3`}
+  grid-area: logout;
+`

@@ -1,6 +1,6 @@
 
-import { StyledTitle } from './style'
-import { Link, useNavigate } from 'react-router-dom'
+import { BrandHeader, DesktopLogout, LogoLink } from './style'
+import { useNavigate } from 'react-router-dom'
 import { useResetRecoilState } from 'recoil'
 
 import { usePostLogout } from '../../hooks/usePostLogout';
@@ -8,6 +8,7 @@ import { useState } from 'react';
 import LogoutModal from '../LogoutModalComponent/LogoutModalComponent';
 import { LogOut } from 'lucide-react';
 import { accessTokenState, userState } from '../../state/userState';
+import { Button } from '../ui/Button';
 
 
 
@@ -38,21 +39,27 @@ const LogoComponent = () => {
 
 
   return (
-    <header>
-      <StyledTitle>
-        <Link to="/browse"><h1>B N T Y</h1></Link>
-        <div className='logout-icon' onClick={handleLogoutClick}>
-          <LogOut size={22} className="cursor-pointer" strokeWidth={3.5} />
-        </div>
-      </StyledTitle>
+    <>
+      <BrandHeader>
+        <LogoLink to="/browse" aria-label="BNTY 홈">BNTY</LogoLink>
+        <Button variant="quiet" className="col-start-3 row-start-1 justify-self-end !px-3 lg:hidden" onClick={handleLogoutClick}>
+          로그아웃
+        </Button>
+      </BrandHeader>
 
-      {isModalOpen && (
-        <LogoutModal 
-          onConfirm={handleLogoutConfirm} 
-          onCancel={() => setIsModalOpen(false)} 
-        />
-      )}
-    </header>
+      <DesktopLogout className="hidden lg:block">
+        <Button variant="quiet" className="w-full !justify-start" onClick={handleLogoutClick}>
+          <LogOut size={20} aria-hidden="true" />
+          로그아웃
+        </Button>
+      </DesktopLogout>
+
+      <LogoutModal
+        open={isModalOpen}
+        onConfirm={handleLogoutConfirm}
+        onCancel={() => setIsModalOpen(false)}
+      />
+    </>
   )
 }
 

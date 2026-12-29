@@ -113,12 +113,12 @@ export const useAxiosInterceptor = () => {
       setIsAuthLoading(true)
       try {
         const data = await restoreSession()
-        if (!active) return
+        if (!active || tokenRef.current) return
         tokenRef.current = data.accessToken
         setAccessToken(data.accessToken)
         setUser(data.user)
       } catch (error) {
-        if (!active) return
+        if (!active || tokenRef.current) return
         clearAuth()
         if(!isAuthError(error)){
           console.error('복구 실패',error)

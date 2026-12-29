@@ -1,49 +1,25 @@
-import tw from 'twin.macro'
 import styled from 'styled-components'
+import tw from 'twin.macro'
 
 export const StyledNavbar = styled.nav`
-  ${tw`
-    flex justify-around items-center
-    w-full py-3 px-2
-    bg-[#0a0a0a] 
-    border-t border-white/5
-  `}
-  
-  .active .nav-item-inner {
-    ${tw`text-red-600 scale-105`}
-    
-    span {
-      ${tw`opacity-100 translate-y-0`}
-    }
-    
-    svg {
-      filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.5));
-    }
-  }
-`;
+  ${tw`grid-cols-4 border-t border-line-strong bg-bar lg:flex-col lg:gap-1 lg:overflow-y-auto lg:border-r lg:border-t-0 lg:border-line lg:px-3 lg:py-4`}
+  grid-area: nav;
+  padding-bottom: env(safe-area-inset-bottom);
 
-export const NavItem = styled.div.attrs({ className: 'nav-item-inner' })`
-  ${tw`
-    flex flex-col items-center justify-center
-    gap-1 w-16 py-1
-    text-gray-600
-    transition-all duration-300
-    cursor-pointer
-  `}
-
-  svg {
-    ${tw`text-xl md:text-2xl transition-transform duration-300`}
+  a {
+    ${tw`flex min-h-[68px] flex-col items-center justify-center gap-1 px-1 text-small font-semibold text-chalk-muted transition-colors duration-[160ms] ease-out motion-reduce:transition-none lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-4 lg:text-base`}
   }
 
-  span {
-    ${tw`
-      text-[10px] font-black uppercase tracking-tighter
-      opacity-0 -translate-y-1 transition-all duration-300
-    `}
+  a:hover {
+    ${tw`text-chalk`}
   }
 
-  &:hover {
-    ${tw`text-gray-300`}
-    svg { ${tw`scale-110 text-red-500`} }
+  a[aria-current='page'] {
+    ${tw`text-chalk lg:bg-raised`}
   }
-`;
+
+  a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -4px;
+  }
+`

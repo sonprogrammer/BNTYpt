@@ -1,11 +1,10 @@
-import { StyledBox, StyledContainer, StyledContent, StyledImg, StyledTitle, StyledUpper } from './style';
-import dayjs from 'dayjs';
+import { formatNoteDate } from '../../utils/formatNoteDate'
+import { StyledPostCard } from './style'
 
 interface Post {
   text: string;
   images: string[];
   uploadTime: string;
-  imageUrl?: string;
   title: string;
 }
 
@@ -16,27 +15,23 @@ interface PostItemComponentProps {
 
 
 const PostItemComponent = ({ post, handleClick }: PostItemComponentProps) => {
+  const title = post.title || '제목 없음'
+  const [thumbnail] = post.images ?? []
 
-  const formattedDate = dayjs(post.uploadTime).format('MM.DD(dd)')
   return (
-    <StyledContainer onClick={handleClick}>
-      <StyledUpper>
-        <StyledTitle>{post.title || '제목 없음'}</StyledTitle>
-        <span className='date'>{formattedDate}</span>
-      </StyledUpper>
-      
-      <StyledBox>
-        {post.text && <StyledContent>{post.text}</StyledContent>}
-        {post.images && post.images.length > 0 && (
-          <StyledImg>
-            <img src={post.images[0]} alt={'thumbnail'} />
-            {post.images.length > 1 && (
-              <div className="img-count">+{post.images.length - 1}</div>
-            )}
-          </StyledImg>
-        )}
-      </StyledBox>
-    </StyledContainer>
+    <StyledPostCard type="button" aria-label={title} onClick={handleClick}>
+      {thumbnail && (
+        <span className="photo">
+          <img src={thumbnail} alt="" loading="lazy" />
+          {post.images.length > 1 && <span className="photo-count">사진 {post.images.length}장</span>}
+        </span>
+      )}
+      <span className="content">
+        <span className="date">{formatNoteDate(post.uploadTime)}</span>
+        <span className="title">{title}</span>
+        {post.text && <span className={thumbnail ? 'text' : 'text long'}>{post.text}</span>}
+      </span>
+    </StyledPostCard>
   )
 }
 

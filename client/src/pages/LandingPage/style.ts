@@ -1,104 +1,68 @@
 import tw from "twin.macro";
-import styled, { keyframes } from "styled-components";
-
-
-const moveOrb = keyframes`
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-15%, 15%) scale(1.3); }
-  100% { transform: translate(5%, -5%) scale(1); }
-`;
+import styled from "styled-components";
 
 export const StyledContainer = styled.div`
-  ${tw`
-    relative
-    w-full
-    h-screen
-    overflow-hidden
-    bg-[#020617]
-    flex
-    justify-center
-    z-0
-    items-center
-  `}
-  
-`;
-
-export const BackgroundDecor = styled.div`
-  ${tw`absolute inset-0 overflow-hidden pointer-events-none `}
-  z-index: -1;
-  
-  &::before, &::after {
-    content: '';
-    ${tw`absolute block rounded-full opacity-30 blur-[120px]`}
-    animation: ${moveOrb} 10s infinite alternate ease-in-out;
-    will-change: transform;
-  }
-
-  &::before {
-    width: 600px;
-    height: 400px;
-    background: #e11d48; 
-    top: -100px;
-    right: -100px;
-  }
-
-  &::after {
-    width: 700px;
-    height: 500px;
-    background: #1e40af; 
-    bottom: -150px;
-    left: -150px;
-    animation-delay: -5s;
-  }
+  ${tw`flex justify-center bg-bg text-chalk`}
+  min-height: 100dvh;
 `;
 
 export const StyledLogin = styled.div`
-  ${tw`
-    relative
-    z-10
-    w-full
-    max-w-[1200px]
-    flex
-    flex-col
-    lg:flex-row
-    items-center
-    justify-center
-    gap-12
-    p-8
-  `}
+  ${tw`grid w-full content-center justify-items-center gap-6 px-4 py-9 lg:items-center lg:px-8 lg:py-10`}
+  max-width: 1184px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 72px;
+  }
+
+  @media (max-width: 1023px) {
+    &:has(.signup) .copy {
+      display: none;
+    }
+  }
 `;
 
 export const BrandingSection = styled.div`
-  ${tw`
-    hidden lg:flex
-    flex-col
-    items-start
-    text-white
-    space-y-6
-    max-w-md
-  `}
+  ${tw`grid w-full gap-3.5 text-center lg:gap-8 lg:text-left`}
+
+  .logo {
+    container-type: inline-size;
+  }
 
   h1 {
-    ${tw`text-9xl font-black text-white m-0`}
-    font-family: "rippedFont";
-    line-height: 0.8;
-    background: linear-gradient(to bottom, #fff 50%, #e11d48 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    ${tw`whitespace-nowrap text-logo`}
+    --logo-size: 76px;
+    font-family: "rippedFont", sans-serif;
+    font-size: min(var(--logo-size), 29cqw);
+    line-height: 0.85;
   }
 
   .tagline {
-    ${tw`text-2xl font-bold text-gray-100 tracking-tight mt-4`}
+    ${tw`text-[22px] font-extrabold leading-snug tracking-tight sm:text-[26px] lg:text-[32px]`}
+    text-wrap: balance;
   }
 
   .description {
-    ${tw`text-gray-400 leading-relaxed`}
+    ${tw`mt-3.5 hidden text-lg text-chalk-muted lg:block`}
+
+    strong {
+      ${tw`text-chalk`}
+    }
   }
 
   .feature-pills {
-    ${tw`flex flex-wrap gap-2 mt-4`}
-    span {
-      ${tw`px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-red-500`}
+    ${tw`mt-6 hidden flex-wrap gap-x-4 gap-y-1.5 text-body font-semibold text-chalk-muted lg:flex`}
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      --logo-size: 104px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      --logo-size: 184px;
     }
   }
 `;

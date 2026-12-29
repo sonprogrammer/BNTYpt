@@ -1,16 +1,16 @@
-import { Skeleton } from '@mui/material'
-
+import { AlbumSkeleton } from '../../components/BodyCheckComponent/AlbumSkeleton'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { StyledActionSkeleton } from '../style'
+import { StyledContent } from './style'
 
 const BodyCheckPageSkeleton = () => {
   return (
-    <div className='grid grid-cols-3 w-full gap-5 h-full p-5'>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-        <Skeleton variant='rounded' sx={{borderRadius: '16px'}} height={300}/>
-    </div>
+    <>
+      <PageHeading title="앨범" action={<StyledActionSkeleton />} />
+      <StyledContent>
+        <AlbumSkeleton />
+      </StyledContent>
+    </>
   )
 }
 

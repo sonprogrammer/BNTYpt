@@ -1,11 +1,16 @@
 
 import { ChattingBoxComponent } from '../../components'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { StyledChatContent } from './style'
 
 const ChatPage = () => {
   return (
-    <div className='h-full'>
-      <ChattingBoxComponent />
-    </div>
+    <>
+      <PageHeading title="채팅" />
+      <StyledChatContent>
+        <ChattingBoxComponent />
+      </StyledChatContent>
+    </>
   )
 }
 

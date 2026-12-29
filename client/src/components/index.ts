@@ -2,7 +2,6 @@
 export * from './NavbarComponent'
 export * from './BodyCheckComponent'
 export * from './PhotoComponent'
-export * from './AddPhotoComponent'
 export * from './UploadModalComponent'
 export * from './LandingComponent'
 export * from './CalendarComponent'

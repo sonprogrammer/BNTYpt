@@ -1,5 +1,6 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
@@ -11,7 +12,6 @@ import { Toaster } from 'react-hot-toast'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 import { AxiosInterceptor } from './components/AxiosInterceptor';
 import { SocketConnection } from './utils/SocketConnection';
-import { LoadingComponent } from './components';
 
 
 const root = ReactDOM.createRoot(
@@ -23,12 +23,23 @@ root.render(
   <QueryClientProvider client={queryClient}>
     <RecoilRoot>
       <BrowserRouter>
-          <Toaster position="top-center" reverseOrder={false} />
+        <Toaster
+          position="top-center"
+          reverseOrder={false}
+          toastOptions={{
+            style: {
+              background: 'var(--raised)',
+              color: 'var(--text)',
+              borderRadius: 8,
+              boxShadow: 'none',
+            },
+            success: { iconTheme: { primary: 'var(--ok)', secondary: 'var(--bg)' } },
+            error: { iconTheme: { primary: 'var(--accent)', secondary: 'var(--bg)' } },
+          }}
+        />
         <SocketConnection />
         <AxiosInterceptor>
-          <Suspense fallback={<LoadingComponent />}>
-            <App />
-          </Suspense>
+          <App />
         </AxiosInterceptor>
       </BrowserRouter>
     </RecoilRoot>

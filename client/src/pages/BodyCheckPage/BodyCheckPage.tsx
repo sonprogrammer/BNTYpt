@@ -1,21 +1,14 @@
 import { lazy, Suspense, useState } from 'react'
-import { AddPhotoComponent, PostForm } from '../../components'
-import { StyledCloseBtn, StyledModalOverlay, StyledPageContainer, StyledPostFormContainer } from './style'
-import {  X } from 'lucide-react';
+import { Camera } from 'lucide-react'
+import { PostForm } from '../../components'
+import { Button } from '../../components/ui/Button'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { AlbumSkeleton } from '../../components/BodyCheckComponent/AlbumSkeleton'
+import { StyledAlbumContent } from './style'
 
 const BodyCheckComponent = lazy(() => import('../../components/BodyCheckComponent/BodyCheckComponent'));
 
 
-
-const AlbumSkeleton = () => (
-  <div className="w-full animate-pulse p-4">
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-      {[1, 2, 3, 4, 6].map((n) => (
-        <div key={n} className="bg-gray-900 rounded-xl h-64 w-full" />
-      ))}
-    </div>
-  </div>
-);
 
 const BodyCheckPage = () => {
   const [showUploadModal, setShowUploadModal] = useState<boolean>(false)
@@ -31,32 +24,26 @@ const BodyCheckPage = () => {
 
 
   return (
-    <StyledPageContainer>
-      <Suspense fallback={<AlbumSkeleton />}>
-        <BodyCheckComponent  />
-      </Suspense>
-
-      {!showUploadModal && (
-        <AddPhotoComponent onClick={handleAddPhotoClick} />
-      )}
+    <>
+      <PageHeading
+        title="앨범"
+        action={(
+          <Button variant={showUploadModal ? 'secondary' : 'primary'} onClick={handleAddPhotoClick}>
+            <Camera size={20} aria-hidden="true" />
+            사진 추가
+          </Button>
+        )}
+      />
+      <StyledAlbumContent>
+        <Suspense fallback={<AlbumSkeleton />}>
+          <BodyCheckComponent onAddPhoto={handleAddPhotoClick} />
+        </Suspense>
+      </StyledAlbumContent>
 
       {showUploadModal && (
-        <StyledModalOverlay onClick={handleCloseModal}>
-          <StyledPostFormContainer onClick={(e) => e.stopPropagation()}>
-            <StyledCloseBtn onClick={handleCloseModal}>
-              <X size={20} />
-            </StyledCloseBtn>
-
-            <div className="modal-header">
-              <h2>오늘의 변화 기록</h2>
-              <p>운동 후의 멋진 모습을 기록하세요!</p>
-            </div>
-
-            <PostForm onSuccess={handleCloseModal}/>
-          </StyledPostFormContainer>
-        </StyledModalOverlay>
+        <PostForm onSuccess={handleCloseModal} />
       )}
-    </StyledPageContainer>
+    </>
   )
 }
 

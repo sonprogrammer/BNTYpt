@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { StyledBackBtn, StyledBox, StyledCheckBtn, StyledEmail, StyledLoginInput, StyledPassword, StyledRadios, StyledSignUp } from './style'
+import { StyledActions, StyledBox, StyledEmail, StyledError, StyledHeading } from './style'
+import { RolePicker } from './RolePicker'
 import { ArrowLeft, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 import toast from 'react-hot-toast'
+import { Button } from '../ui/Button'
+import { Field } from '../ui/Field'
 import { useCheckEmail } from '../../hooks/useCheckEmail';
 import { useSignup } from '../../hooks/useSignup';
 
@@ -40,72 +43,47 @@ const SignupComponent = () => {
     }
 
     return (
-        <StyledBox>
-            <StyledBackBtn onClick={handleRefresh}>
-                <ArrowLeft size={20} />
-            </StyledBackBtn>
-            <h1>BNTY</h1>
-            <StyledLoginInput>
-                <StyledEmail>
-                    <input type="text" placeholder='ID' onChange={(e) => setEmail(e.target.value)} />
-                    <StyledCheckBtn>
-                        {isLoading ? (
-                            <Loader2
-                                size={18}
-                                className="animate-spin text-stone-500"
-                            />
-                        ) : emailChecked && isAvailable ? (
-                            <CheckCircle2
-                                size={18}
-                                className="text-green-500"
-                            />
-                        ) : emailChecked && !isAvailable ? (
-                            <XCircle
-                                size={18}
-                                className="text-red-500"
-                            />
-                        ) : null}
-                    </StyledCheckBtn>
-
-                </StyledEmail>
-
-                <input type="text" placeholder='Name' onChange={(e) => setName(e.target.value)} />
-
-                <StyledPassword>
-                    <input type="password" placeholder='PASSWORD' onChange={(e) => {
-                        setPassword(e.target.value);
-                        setPasswordMismatch(e.target.value !== confirmPassword);
-                    }} />
-                    <input type="password" placeholder='PASSWORD Check' onChange={(e) => {
-                        setConfirmPassword(e.target.value);
-                        setPasswordMismatch(e.target.value !== password);
-                    }} />
-                    {passwordMismatch && confirmPassword && (
-                        <p className='text-red-500 text-xs ml-1'>비밀번호가 일치하지 않습니다.</p>
-                    )}
-                </StyledPassword>
-            </StyledLoginInput>
-
-            <StyledRadios>
-                <label style={{
-                    borderColor: selectedRole === 'trainer' ? '#ef4444' : 'rgba(255,255,255,0.1)',
-                    backgroundColor: selectedRole === 'trainer' ? 'rgba(239, 68, 68, 0.1)' : 'transparent',
-                    color: selectedRole === 'trainer' ? '#ef4444' : '#fff'
-                }}>
-                    <input type="radio" name='role' value='trainer' onChange={(e) => setSelectedRole(e.target.value)} />
-                    Trainer
-                </label>
-                <label style={{
-                    borderColor: selectedRole === 'member' ? '#3b82f6' : 'rgba(255,255,255,0.1)',
-                    backgroundColor: selectedRole === 'member' ? 'rgba(59, 130, 246, 0.1)' : 'transparent',
-                    color: selectedRole === 'member' ? '#3b82f6' : '#fff'
-                }}>
-                    <input type="radio" name='role' value='member' onChange={(e) => setSelectedRole(e.target.value)} />
-                    Member
-                </label>
-            </StyledRadios>
-
-            <StyledSignUp disabled={!isAvailable} onClick={handleSignup}>가입하기</StyledSignUp>
+        <StyledBox className="signup">
+            <StyledHeading>
+                <button type="button" aria-label="로그인으로 돌아가기" onClick={handleRefresh}>
+                    <ArrowLeft size={24} aria-hidden="true" />
+                </button>
+                <h2>가입하기</h2>
+            </StyledHeading>
+            <StyledEmail>
+                <Field label="아이디">
+                    <input type="text" autoComplete="username" onChange={(e) => setEmail(e.target.value)} />
+                </Field>
+                {isLoading ? (
+                    <Loader2 size={20} className="checking" role="img" aria-label="아이디 확인 중" />
+                ) : emailChecked && isAvailable ? (
+                    <CheckCircle2 size={20} className="available" role="img" aria-label="쓸 수 있는 아이디" />
+                ) : emailChecked && !isAvailable ? (
+                    <XCircle size={20} className="unavailable" role="img" aria-label="쓸 수 없는 아이디" />
+                ) : null}
+            </StyledEmail>
+            <Field label="이름">
+                <input type="text" autoComplete="name" onChange={(e) => setName(e.target.value)} />
+            </Field>
+            <Field label="비밀번호">
+                <input type="password" autoComplete="new-password" onChange={(e) => {
+                    setPassword(e.target.value);
+                    setPasswordMismatch(e.target.value !== confirmPassword);
+                }} />
+            </Field>
+            <Field label="비밀번호 확인">
+                <input type="password" autoComplete="new-password" onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    setPasswordMismatch(e.target.value !== password);
+                }} />
+            </Field>
+            {passwordMismatch && confirmPassword && (
+                <StyledError role="alert">비밀번호가 일치하지 않습니다.</StyledError>
+            )}
+            <RolePicker selectedRole={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} />
+            <StyledActions>
+                <Button disabled={!isAvailable} onClick={handleSignup}>가입하기</Button>
+            </StyledActions>
         </StyledBox>
     )
 }

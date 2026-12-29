@@ -1,4 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #17181C;
+    --bar: #1E2025;
+    --surface: #24262C;
+    --raised: #363841;
+    --line: #34363E;
+    --line-strong: #4A4D58;
+    --control: #7F828E;
+    --text: #F7F7F8;
+    --text-muted: #BABCC6;
+    --primary: #CF222A;
+    --primary-hover: #B31C23;
+    --accent: #FF8A80;
+    --diet: #F2BC4B;
+    --ok: #86CBA3;
+    --logo: #E5383B;
+  }
+
+  body {
+    @apply bg-bg text-chalk text-body;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}

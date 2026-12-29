@@ -1,86 +1,67 @@
-import React, { useCallback, useMemo } from 'react'
-import { ImageWrapper, StyledBox, StyledContainer, StyledDelete, StyledImgContainer, StyledNothing, StyledText, StyledTitle } from './style'
-import { useState } from 'react'
-import { Trash2, Camera } from 'lucide-react'
+import { MouseEvent, useCallback, useState } from 'react'
+import { parseISO } from 'date-fns'
+import { Camera } from 'lucide-react'
 import toast from 'react-hot-toast'
 import useDeletePhoto from '../../hooks/useDeletePhoto'
-import { BeatLoader } from 'react-spinners'
-import { useGetBodyCheckPhotos } from '../../hooks/useGetBodyCheckPhotos'
+import { useGetBodyCheckPhotos, type BodyCheckPhoto } from '../../hooks/useGetBodyCheckPhotos'
+import { Button } from '../ui/Button'
+import { AlbumPhoto } from './AlbumPhoto'
+import { AlbumSkeleton } from './AlbumSkeleton'
+import { PhotoViewerSheet } from './PhotoViewerSheet'
+import { StyledAlbumGrid } from './style'
 
 
-function BodyCheckComponent() {
+function BodyCheckComponent({ onAddPhoto }: { onAddPhoto: () => void }) {
   const [clickedForDelete, setClickedForDelete] = useState<string | null>(null)
+  const [viewingPhoto, setViewingPhoto] = useState<BodyCheckPhoto | null>(null)
 
   const deleteMutation = useDeletePhoto()
 
   
   const { data: photos=[], isPending} = useGetBodyCheckPhotos()
 
-  const handleDelete = useCallback ((e: React.MouseEvent, photoId: string) => {
+  const handleDelete = useCallback ((e: MouseEvent, photoId: string) => {
     e.stopPropagation()
     deleteMutation.mutate(photoId, {
       onSuccess: () => {
-        toast.success('삭제되었습니다!')
+        toast.success('사진을 삭제했어요.')
         setClickedForDelete(null)
       }
     })
   },[deleteMutation])
 
-  const getOptimizedImageUrl = (url: string) => {
-    if (!url || !url.includes('cloudinary.com')) return url || '/notfound.png';
-    return url.replace('/upload/', '/upload/f_auto,q_auto,w_400/');
+  if (isPending) return <AlbumSkeleton />
+
+  if (photos.length === 0) {
+    return (
+      <div className="py-8">
+        <p className="text-body text-chalk-muted">첫 사진을 남겨 두면 변화를 비교할 수 있어요.</p>
+        <Button variant="secondary" className="mt-4" onClick={onAddPhoto}>
+          <Camera size={20} aria-hidden="true" />
+          사진 추가
+        </Button>
+      </div>
+    )
   }
 
-  const renderedPhotos = useMemo(() => {
-    return photos.map((photo) => (
-      <StyledBox
-        key={photo.imageId}
-        onClick={() => setClickedForDelete(clickedForDelete === photo.imageId ? null : photo.imageId)}
-      >
-        <StyledTitle>{photo.text || "No Title"}</StyledTitle>
-
-        <ImageWrapper>
-          <img
-            src={getOptimizedImageUrl(photo.imageUrl)} 
-            alt="body-check"
-            onError={(e) => { e.currentTarget.src = '/notfound.png'; }}
-            loading="lazy"
-            decoding="async" 
-          />
-          {clickedForDelete === photo.imageId && (
-            <StyledDelete onClick={(e) => handleDelete(e, photo.imageId)}>
-              <Trash2 size={18} />
-            </StyledDelete>
-          )}
-        </ImageWrapper>
-
-        <StyledText>{photo.uploadTime}</StyledText>
-      </StyledBox>
-    ));
-  }, [photos, clickedForDelete, handleDelete]);
-
   return (
-    <StyledContainer>
-      {isPending ? (
-        <div className='flex flex-col justify-center items-center h-[400px] gap-4'>
-          <BeatLoader color="#e11d48" size={12} />
-          <p className="text-gray-500 text-sm">기록을 불러오는 중...</p>
-        </div>
-      ) : (
-        <>
-          {photos.length === 0 ? (
-            <StyledNothing>
-              <Camera size={48} className="mb-4 opacity-20" />
-              <p>아직 등록된 기록이 없어요.<br />오늘의 몸을 기록해보세요!</p>
-            </StyledNothing>
-          ) : (
-            <StyledImgContainer>
-              {renderedPhotos}
-            </StyledImgContainer>
-          )}
-        </>
-      )}
-    </StyledContainer>
+    <>
+      <StyledAlbumGrid>
+        {photos.map((photo, index) => (
+          <AlbumPhoto
+            key={photo.imageId}
+            photo={photo}
+            date={parseISO(photo.uploadTime)}
+            imageWidth={index === 0 ? 800 : 400}
+            selected={clickedForDelete === photo.imageId}
+            onSelect={() => setClickedForDelete(clickedForDelete === photo.imageId ? null : photo.imageId)}
+            onView={() => setViewingPhoto(photo)}
+            onDelete={event => handleDelete(event, photo.imageId)}
+          />
+        ))}
+      </StyledAlbumGrid>
+      <PhotoViewerSheet photo={viewingPhoto} onClose={() => setViewingPhoto(null)} />
+    </>
   )
 }
 

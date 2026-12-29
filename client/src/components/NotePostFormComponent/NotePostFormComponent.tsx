@@ -1,9 +1,12 @@
-import React, { FormEvent, useState } from 'react'
-import { ImagePreviewWrapper, StyledBtn, StyledContainerForm, StyledRecord, StyledMemberName, StyledSubmitEl, StyledTextArea, StyledTitle, StyledUpper } from './style';
+import React, { FormEvent, useId, useState } from 'react'
+import { ImagePreviewWrapper, StyledSubmitEl } from './style';
 import axios from 'axios';
-import { Image as ImageIcon, CloudUpload } from 'lucide-react';
+import { Image as ImageIcon } from 'lucide-react';
 import toast from 'react-hot-toast'
 import { usePostNote } from '../../hooks/usePostNote';
+import { Button } from '../ui/Button';
+import { Field } from '../ui/Field';
+import { Sheet } from '../ui/Sheet';
 
 
 interface Record {
@@ -27,6 +30,8 @@ interface NotePostFormComponentProps {
 
 
 const NotePostFormComponent = ({ closeModal, selectedMember }: NotePostFormComponentProps) => {
+    const formId = useId();
+    const uploadId = useId();
     const [text, setText] = useState<string>('');
     const [title, setTitle] = useState<string>('');
     const [images, setImages] = useState<File[]>([]);
@@ -59,7 +64,7 @@ const NotePostFormComponent = ({ closeModal, selectedMember }: NotePostFormCompo
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!title || !text) {
-            toast.error('빈 내용이 없는지 확인해주세요')
+            toast.error('제목과 내용을 입력해 주세요.')
             return
         };
 
@@ -81,13 +86,13 @@ const NotePostFormComponent = ({ closeModal, selectedMember }: NotePostFormCompo
             setText('');
             setImages([]);
             setPreviewImages([]);
-            toast.success('노트 일지를 작성하셨습니다')
+            toast.success('수업 노트를 저장했어요.')
             closeModal();
 
 
         } catch (error) {
             console.error('Error', error)
-            toast.error('노트 작성 실패')
+            toast.error('수업 노트를 저장하지 못했어요.')
         }
 
     };
@@ -96,56 +101,47 @@ const NotePostFormComponent = ({ closeModal, selectedMember }: NotePostFormCompo
 
 
     return (
-        <StyledContainerForm onSubmit={handleSubmit}>
-            <StyledUpper>
-                <StyledRecord>NEW RECORD</StyledRecord>
-                <div className="select-wrapper">
-                    <StyledMemberName 
-                    >
-                        {`${selectedMember.membersName} 회원님`}
-                    </StyledMemberName>
-                </div>
-            </StyledUpper>
+        <Sheet
+            open
+            title={`${selectedMember.membersName}님 수업 노트`}
+            onClose={closeModal}
+            actions={(
+                <Button type="submit" form={formId} className="w-full" disabled={isPending}>
+                    {isPending ? '저장하는 중' : '노트 저장하기'}
+                </Button>
+            )}
+        >
+            <form id={formId} className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                <Field label="제목">
+                    <input placeholder="예: 하체 루틴" value={title} onChange={(e) => setTitle(e.target.value)} />
+                </Field>
 
-            <StyledTitle 
-                placeholder='일지 제목을 입력하세요 (예: 하체 루틴)'
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-            />
+                <Field label="내용">
+                    <textarea
+                        className="!min-h-[200px]"
+                        placeholder="오늘 운동에 대한 상세 설명이나 피드백을 남겨주세요."
+                        value={text}
+                        onChange={(e) => setText(e.target.value)}
+                    />
+                </Field>
 
-            <StyledTextArea
-                placeholder="오늘 운동에 대한 상세 설명이나 피드백을 남겨주세요."
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-            />
-
-            <StyledSubmitEl>
-                <div className="file-input-wrapper">
-                    <label htmlFor="file-upload">
-                        <ImageIcon size={18} />
-                        {images.length > 0 ? `${images.length}장의 사진 선택됨` : '사진 첨부 (최대 3장)'}
+                <StyledSubmitEl>
+                    <input id={uploadId} type="file" multiple accept="image/*" onChange={handleImageChange} />
+                    <label htmlFor={uploadId}>
+                        <ImageIcon size={20} aria-hidden="true" />
+                        {images.length > 0 ? `${images.length}장의 사진 선택됨` : '사진 고르기'}
                     </label>
-                    <input id="file-upload" type="file" multiple accept="image/*" onChange={handleImageChange} className="hidden" />
-                </div>
 
-                {previewImages.length > 0 && (
-                    <ImagePreviewWrapper>
-                        {previewImages.map((preview, index) => (
-                            <img key={index} src={preview} alt="preview" />
-                        ))}
-                    </ImagePreviewWrapper>
-                )}
-
-                <StyledBtn type="submit" disabled={isPending}>
-                    {isPending ? '기록 업로드 중...' : (
-                        <>
-                            <CloudUpload size={18} className="mr-2" />
-                            <p>게시하기</p>
-                        </>
+                    {previewImages.length > 0 && (
+                        <ImagePreviewWrapper>
+                            {previewImages.map((preview, index) => (
+                                <img key={index} src={preview} alt={`미리보기 ${index + 1}`} />
+                            ))}
+                        </ImagePreviewWrapper>
                     )}
-                </StyledBtn>
-            </StyledSubmitEl>
-        </StyledContainerForm>
+                </StyledSubmitEl>
+            </form>
+        </Sheet>
     )
 }
 

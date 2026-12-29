@@ -1,13 +1,17 @@
-import { useMemo} from 'react'
+import { useMemo } from 'react'
 import { StyledContainer, StyledContent, StyledProfile, StyledNotMember, LastMsgWrapper, UnreadBadge } from './style'
 import { useNavigate } from 'react-router-dom'
-import { BeatLoader } from 'react-spinners'
-import { MessageSquareText, ChevronRight } from 'lucide-react'
+import { MessageSquareText } from 'lucide-react'
+import { format, isToday, isValid, parseISO } from 'date-fns'
+import { useRecoilValue } from 'recoil'
 import { useChatRooms } from '../../hooks/useChatRooms'
+import { userState } from '../../state/userState'
+import { ChatListSkeleton } from './ChatListSkeleton'
 
 
 const ChattingBoxComponent = () => {
     const navigate = useNavigate()
+    const user = useRecoilValue(userState)
 
     const { chatRooms, isLoading } = useChatRooms()
 
@@ -20,37 +24,33 @@ const ChattingBoxComponent = () => {
 
 
 
-    if (isLoading) return (
-        <div className='flex flex-col justify-center items-center h-[300px] gap-4'>
-            <BeatLoader color="#ef4444" size={10} />
-            <p className="text-gray-500 text-sm">대화 목록을 가져오는 중...</p>
-        </div>
-    )
+    if (isLoading) return <ChatListSkeleton />
     return (
         <>
             {orderedChatRooms.length === 0 ? (
                 <StyledNotMember>
-                    <MessageSquareText size={48} className="mb-4 opacity-20" />
-                    <p>연결된 대화 상대가 없습니다.</p>
+                    <MessageSquareText size={32} className="mb-3 text-chalk-muted" aria-hidden="true" />
+                    <p>{user.role === 'trainer' ? '홈의 QR을 회원이 스캔하면 대화가 열려요.' : '트레이너의 QR을 스캔하면 대화가 열려요.'}</p>
                 </StyledNotMember>
             ) : (
                 orderedChatRooms.map((room) => (
-                    <StyledContainer key={room._id} onClick={() => navigate(`/chat/${room.opponentName}`)}>
-                        <StyledProfile>
-                            <img src="/logo2.png" alt="프로필" />
+                    <StyledContainer type="button" key={room._id} onClick={() => navigate(`/chat/${room.opponentName}`)}>
+                        <StyledProfile aria-hidden="true">
+                            {Array.from(room.opponentName?.trim() || '?')[0]}
                         </StyledProfile>
                         <StyledContent>
                             <div className="top-row">
-                                <h2>{room.opponentName || '이름 없음'}</h2>
-                                {room.unRead && <UnreadBadge>NEW</UnreadBadge>}
+                                <h2 className={room.unRead ? 'unread' : ''}>{room.opponentName || '이름 없음'}</h2>
+                                {room.updatedAt && (() => {
+                                    const updatedAt = parseISO(room.updatedAt)
+                                    return isValid(updatedAt) && <time dateTime={room.updatedAt}>{isToday(updatedAt) ? format(updatedAt, 'HH:mm') : format(updatedAt, 'M월 d일')}</time>
+                                })()}
                             </div>
                             <LastMsgWrapper>
-                                <p className="msg-text">{room.lastMessage || '새로운 대화가 없습니다.'}</p>
+                                <p className={`msg-text ${room.unRead ? 'unread' : ''}`}>{room.lastMessage || '새로운 대화가 없습니다.'}</p>
+                                {room.unRead && <UnreadBadge><span aria-hidden="true" />새 메시지</UnreadBadge>}
                             </LastMsgWrapper>
                         </StyledContent>
-                        <div className="arrow-icon">
-                            <ChevronRight size={20} />
-                        </div>
                     </StyledContainer>
                 ))
             )}

@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { StyledBox, StyledBtn, StyledContainer, StyledInput, StyledMember, StyledSelect, StyledXIcon } from './style'
-import { X, UserPlus, ArrowUp10 } from 'lucide-react';
-
-import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast'
 import { useGetMemberByT } from '../../hooks/useGetMemberByT';
 import { useAddPtCount } from '../../hooks/useAddPtCount';
+import { Button } from '../../components/ui/Button';
+import { Field } from '../../components/ui/Field';
+import { Sheet } from '../../components/ui/Sheet';
 
 
 interface AddMemeberComponentProps {
@@ -27,76 +26,61 @@ const AddMemeberComponent = ({ closeModal }: AddMemeberComponentProps) => {
 
   const handleSavePtCount = async () => {
     if(!currentMemberId || ptCount <= 0){
-      toast.error('회원과 정확한 횟수를 입력해주세요')
+      toast.error('회원과 추가할 PT 횟수를 확인해 주세요.')
       return
     }
     addPtCount({memberId: currentMemberId, ptCount},{
       onSuccess: () => {
-        toast.success(`${ptCount}회 저장`)
+        toast.success(`PT 횟수를 ${ptCount}회 추가했어요.`)
         closeModal()
       },
       onError: (error) => {
         console.error(error)
-        toast.error('PT 저장 실패')
+        toast.error('PT 횟수를 추가하지 못했어요.')
       }
       
     })
     
   };
 
-  return createPortal(
-    <StyledContainer className='df' onClick={() => closeModal()}>
-      <StyledBox onClick={(e) => e.stopPropagation()}>
-        <StyledXIcon onClick={() => closeModal()}>
-          <X size={20} />
-        </StyledXIcon>
-        
-        <div className="title-section">
-          <h2>PT 수업 추가</h2>
-          <p>회원을 선택하고 부여할 횟수를 입력하세요.</p>
-        </div>
-
-        <StyledMember>
-          <div className="input-label">
-            <UserPlus size={18} />
-            <span>대상 회원</span>
-          </div>
-          <StyledSelect 
-            value={currentMemberId}
-            onChange={(e) => setSelectedMember(e.target.value)}
-            disabled={isPending}
-          >
-            {chatRooms.length === 0 ? (
+  return (
+    <Sheet
+      open
+      title="PT 횟수 추가"
+      onClose={closeModal}
+      actions={(
+        <Button className="w-full" disabled={isSaving} onClick={handleSavePtCount}>
+          {isSaving ? '추가하는 중' : '횟수 추가하기'}
+        </Button>
+      )}
+    >
+      <div className="flex flex-col gap-4">
+        <Field label="회원 고르기">
+          <select value={currentMemberId} onChange={(e) => setSelectedMember(e.target.value)} disabled={isPending}>
+            {chatRooms.length === 0
+              ? (
                 <option value="">연결된 회원이 없습니다</option>
-            ) : (
+              ) : (
                 chatRooms.map((room) => (
                   <option key={room.memberId} value={room.memberId}>
                     {room.opponentName} 회원님
                   </option>
                 ))
-            )}
-          </StyledSelect>
-        </StyledMember>
-
-        <StyledInput>
-          <div className="input-label">
-            <ArrowUp10 size={18} />
-            <span>PT 추가 횟수</span>
-          </div>
-          <input 
-            type="number" 
+              )}
+          </select>
+        </Field>
+        <Field label="추가할 횟수">
+          <input
+            type="number"
+            inputMode="numeric"
+            className="tabular-nums"
             placeholder="0"
-            value={ptCount > 0 ? ptCount : ''} 
+            value={ptCount > 0 ? ptCount : ''}
             onChange={(e) => setPtCount(Number(e.target.value))}
           />
-        </StyledInput>
-
-        <StyledBtn disabled={isSaving} onClick={handleSavePtCount}>
-          {isSaving ? "저장 중..." : "PT 횟수 저장하기"}
-        </StyledBtn>
-      </StyledBox>
-    </StyledContainer>,
-    document.body
+        </Field>
+      </div>
+    </Sheet>
   )
 }
 

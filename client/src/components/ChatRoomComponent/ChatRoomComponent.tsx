@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { StyledArrow, StyledContainer, StyledMessage, StyledMessageBox, StyledPlus, StyledSendEl, Styledupper } from './style'
-import { SendHorizontal, Image as ImageIcon, MessageSquareText, ArrowLeft } from 'lucide-react';
+import { SendHorizontal, Image as ImageIcon, MessageSquareText, ArrowLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
 
@@ -11,6 +11,7 @@ import { useGetChatMsgs } from '../../hooks/useGetChatMsgs';
 import { useChatRealtime } from '../../hooks/useChatRealtime';
 import { useSendChatMsg } from '../../hooks/useSendChatMsg';
 import { userState } from '../../state/userState';
+import { ChatMessagesSkeleton } from './ChatMessagesSkeleton';
 
 
 
@@ -89,8 +90,8 @@ const ChatRoomComponent = () => {
         <StyledContainer>
             <Styledupper>
                 <StyledArrow>
-                    <Link to='/chat'>
-                        <ArrowLeft size={20} />
+                    <Link to='/chat' aria-label="채팅 목록으로">
+                        <ArrowLeft size={24} aria-hidden="true" />
                     </Link>
                 </StyledArrow>
                 <h2>{opponentName}</h2>
@@ -98,46 +99,45 @@ const ChatRoomComponent = () => {
 
             <StyledMessageBox>
                 {isRoomPending || isMsgPending ? (
-                    <div className='flex flex-col justify-center items-center h-full gap-3'>
-                        <BeatLoader color="#ef4444" size={10} />
-                        <p className="text-gray-500 text-xs">메시지를 불러오는 중...</p>
-                    </div>
+                    <ChatMessagesSkeleton />
                 ) : messages.length > 0 ? (
                     messages.map((message, i) => (
-                        <StyledMessage key={i} isMine={message.isMine}>
-                            <div className="bubble">
-                                {message.type === 'media' ? (
-                                    <img src={message.data} alt='media' className="rounded-lg max-w-full" />
-                                ) : (
-                                    <p>{message.text}</p>
-                                )}
-                            </div>
-
+                        <StyledMessage key={i} $isMine={message.isMine}>
                             {message.isMine && (
                                 <span className="status">
                                     {message.readBy?.some(id => id !== user?.objectId) ? '' : '1'}
                                 </span>
                             )}
+                            {message.type === 'media' ? (
+                                <div className="media">
+                                    <img src={message.data} alt="보낸 사진" />
+                                </div>
+                            ) : (
+                                <div className="bubble">
+                                    <p>{message.text}</p>
+                                </div>
+                            )}
                         </StyledMessage>
                     ))
                 ) : (
-                    <div className='flex flex-col items-center justify-center h-full opacity-20'>
-                        <MessageSquareText size={48} className="mb-4" />
-                        <p className='font-bold text-xl'>대화 내용이 없습니다.</p>
+                    <div className="empty">
+                        <MessageSquareText size={40} aria-hidden="true" />
+                        <p>아직 대화가 없어요. 첫 메시지를 보내 보세요.</p>
                     </div>
                 )}
                 <div ref={messageBoxRef} />
             </StyledMessageBox>
 
             <StyledSendEl>
-                <StyledPlus onClick={handlePlusClick}>
-                    <ImageIcon size={20} />
+                <StyledPlus type="button" aria-label="사진 보내기" onClick={handlePlusClick}>
+                    <ImageIcon size={24} aria-hidden="true" />
                 </StyledPlus>
 
                 <div className="input-wrapper">
                     <input
                         type="text"
-                        placeholder="메시지를 입력하세요..."
+                        aria-label="메시지"
+                        placeholder="메시지를 입력하세요"
                         value={input}
                         onChange={handleInputChange}
                         onKeyDown={handleKeyDown}
@@ -145,14 +145,16 @@ const ChatRoomComponent = () => {
                     />
                     {preview && (
                         <div className="preview-overlay">
-                            <img src={preview} alt="preview" />
-                            <button onClick={() => { setSelectedFile(null); setPreview(null); }}>✕</button>
+                            <img src={preview} alt="첨부할 사진" />
+                            <button type="button" aria-label="첨부 사진 취소" onClick={() => { setSelectedFile(null); setPreview(null); }}><X size={20} aria-hidden="true" /></button>
                         </div>
                     )}
                 </div>
 
                 <input type="file" ref={fileInputRef} onChange={handleFilePreview} className='hidden' accept='image/*,video/*' />
                 <button
+                    type="button"
+                    aria-label="메시지 보내기"
                     className="send-btn"
                     onClick={handleSendMessage}
                     disabled={isSending}

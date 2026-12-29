@@ -1,38 +1,23 @@
-import { StyledNavbar, NavItem } from './style'
+import { CalendarDays, ClipboardList, Images, MessageSquareText } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
-import { Images, CalendarDays, MessageSquareText, ClipboardList } from 'lucide-react';
-const NavbarComponent = () => {
-  return (
-    <StyledNavbar>
-      <NavLink to="/bodycheck" className={({ isActive }) => (isActive ? 'active' : '')}>
-        <NavItem>
-          <Images size={20} />
-          <span>앨범</span>
-        </NavItem>
-      </NavLink>
+import { StyledNavbar } from './style'
 
-      <NavLink to="/calendar" className={({ isActive }) => (isActive ? 'active' : '')}>
-        <NavItem>
-          <CalendarDays size={20} />
-          <span>일지</span>
-        </NavItem>
-      </NavLink>
+const items = [
+  { path: '/bodycheck', label: '앨범', Icon: Images },
+  { path: '/calendar', label: '기록', Icon: CalendarDays },
+  { path: '/chat', label: '채팅', Icon: MessageSquareText },
+  { path: '/note', label: '노트', Icon: ClipboardList },
+]
 
-      <NavLink to="/chat" className={({ isActive }) => (isActive ? 'active' : '')}>
-        <NavItem>
-          <MessageSquareText size={20} />
-          <span>채팅</span>
-        </NavItem>
+const NavbarComponent = ({ hideOnMobile }: { hideOnMobile: boolean }) => (
+  <StyledNavbar aria-label="주 메뉴" className={hideOnMobile ? 'hidden lg:flex' : 'grid lg:flex'}>
+    {items.map(({ path, label, Icon }) => (
+      <NavLink key={path} to={path}>
+        <Icon size={22} aria-hidden="true" />
+        {label}
       </NavLink>
+    ))}
+  </StyledNavbar>
+)
 
-      <NavLink to="/note" className={({ isActive }) => (isActive ? 'active' : '')}>
-        <NavItem>
-          <ClipboardList size={20} />
-          <span>노트</span>
-        </NavItem>
-      </NavLink>
-    </StyledNavbar>
-  )
-}
-
-export default NavbarComponent;
+export default NavbarComponent
