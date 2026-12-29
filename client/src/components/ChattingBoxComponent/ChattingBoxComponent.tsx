@@ -34,7 +34,7 @@ const ChattingBoxComponent = () => {
                 </StyledNotMember>
             ) : (
                 orderedChatRooms.map((room) => (
-                    <StyledContainer type="button" key={room._id} onClick={() => navigate(`/chat/${room.opponentName}`)}>
+                    <StyledContainer type="button" key={room._id} onClick={() => navigate(`/chat/${room._id}`)}>
                         <StyledProfile aria-hidden="true">
                             {Array.from(room.opponentName?.trim() || '?')[0]}
                         </StyledProfile>

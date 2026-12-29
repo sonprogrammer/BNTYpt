@@ -16,17 +16,16 @@ interface ChatRoomRes{
     chatRooms: ChatRoom[]
 }
 
-const getChatRoomId = async(opponentName: string) => {
+const getChatRoom = async(chatRoomId: string) => {
     const res = await axiosInstance.get<ChatRoomRes>(`/chat/chatrooms`)
-    const room = res.data.chatRooms.find(room => room.opponentName === opponentName)
-    return room?._id ?? null
+    return res.data.chatRooms.find(room => room._id === chatRoomId) ?? null
 }
 
-export function useGetChatRoomId( opponentName?: string){
+export function useGetChatRoom(chatRoomId?: string){
     const user = useRecoilValue(userState)
     return useQuery({
-        queryKey: ['chatRoomId', user.objectId, opponentName],
-        queryFn: () => getChatRoomId(opponentName!),
-        enabled:!!opponentName && !!user.objectId
+        queryKey: ['chatRoom', user.objectId, chatRoomId],
+        queryFn: () => getChatRoom(chatRoomId!),
+        enabled:!!chatRoomId && !!user.objectId
     })
 }

@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { StyledArrow, StyledContainer, StyledMessage, StyledMessageBox, StyledPlus, StyledSendEl, Styledupper } from './style'
 import { SendHorizontal, Image as ImageIcon, MessageSquareText, ArrowLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
 
 import { BeatLoader } from 'react-spinners';
-import { useGetChatRoomId } from '../../hooks/useGetChatRoomId';
+import { useGetChatRoom } from '../../hooks/useGetChatRoom';
 import { useGetChatMsgs } from '../../hooks/useGetChatMsgs';
 import { useChatRealtime } from '../../hooks/useChatRealtime';
 import { useSendChatMsg } from '../../hooks/useSendChatMsg';
@@ -16,7 +16,7 @@ import { ChatMessagesSkeleton } from './ChatMessagesSkeleton';
 
 
 const ChatRoomComponent = () => {
-    const { userId: opponentName } = useParams<{ userId: string }>()
+    const { chatRoomId } = useParams<{ chatRoomId: string }>()
 
     const [input, setInput] = useState<string>('')
     const user = useRecoilValue(userState)
@@ -28,10 +28,10 @@ const ChatRoomComponent = () => {
     const [preview, setPreview] = useState<string | null>(null)
 
 
-    const { data: chatRoomId, isPending: isRoomPending } = useGetChatRoomId(opponentName)
-    const { data: messages = [], isPending: isMsgPending } = useGetChatMsgs(chatRoomId ?? undefined)
+    const { data: room, isPending: isRoomPending } = useGetChatRoom(chatRoomId)
+    const { data: messages = [], isPending: isMsgPending } = useGetChatMsgs(room?._id)
 
-    useChatRealtime(chatRoomId ?? undefined)
+    useChatRealtime(room?._id)
 
     const { mutateAsync: sendMsg, isPending: isSending } = useSendChatMsg()
 
@@ -53,10 +53,10 @@ const ChatRoomComponent = () => {
         setInput(e.target.value)
     }
     const handleSendMessage = async () => {
-        if ((!input.trim() && !selectedFile) || !chatRoomId || !user?.objectId) return
+        if ((!input.trim() && !selectedFile) || !room || !user?.objectId) return
 
         try {
-            await sendMsg({ chatRoomId, text: input, file: selectedFile })
+            await sendMsg({ chatRoomId: room._id, text: input, file: selectedFile })
             setInput('')
             setSelectedFile(null)
             setPreview(null)
@@ -86,6 +86,8 @@ const ChatRoomComponent = () => {
         }
     }
 
+    if (room === null) return <Navigate to="/chat" replace />
+
     return (
         <StyledContainer>
             <Styledupper>
@@ -94,7 +96,7 @@ const ChatRoomComponent = () => {
                         <ArrowLeft size={24} aria-hidden="true" />
                     </Link>
                 </StyledArrow>
-                <h2>{opponentName}</h2>
+                <h2>{room?.opponentName}</h2>
             </Styledupper>
 
             <StyledMessageBox>

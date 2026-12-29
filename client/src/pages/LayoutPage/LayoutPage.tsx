@@ -4,7 +4,7 @@ import { Outlet, useMatch } from 'react-router-dom'
 import { StyledContainer, StyledOutlet } from './style'
 
 function LayoutPage() {
-  const isChatRoom = Boolean(useMatch('/chat/:userId'))
+  const isChatRoom = Boolean(useMatch('/chat/:chatRoomId'))
 
   return (
     <StyledContainer>

@@ -51,7 +51,7 @@ export function MemberNews() {
         isPending={notes.isPending}
       />
       <MemberNewsItem
-        to={room?.opponentName ? `/chat/${room.opponentName}` : '/chat'}
+        to={room ? `/chat/${room._id}` : '/chat'}
         Icon={MessageSquareText}
         label={room?.opponentName ? `${room.opponentName} 트레이너` : '채팅'}
         title={room ? room.lastMessage || '새로운 대화가 없습니다.' : '트레이너의 QR을 스캔하면 대화가 열려요'}

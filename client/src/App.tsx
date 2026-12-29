@@ -76,7 +76,7 @@ function App() {
               <ChatPage />
             </PageLoader>
           } />
-          <Route path='/chat/:userId' element={
+          <Route path='/chat/:chatRoomId' element={
             <PageLoader skeleton={<ChatRoomPageSkeleton />}>
               <ChatRoomPage />
             </PageLoader>
