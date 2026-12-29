@@ -95,6 +95,10 @@ export const StyledPhotoSkeleton = styled.div`
   }
 `
 
+export const StyledModalActions = styled.div`
+  ${tw`grid grid-cols-2 gap-2`}
+`
+
 export const StyledPhotoViewer = styled.div`
   ${tw`flex flex-col items-center gap-3`}
 
