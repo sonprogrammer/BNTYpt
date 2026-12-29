@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { ScanLine } from 'lucide-react'
 import { useQrCheckIn } from '../../hooks/useQrCheckIn';
+import { CameraErrorSheet } from './CameraErrorSheet';
 import { QrReader } from './QrReader';
 import { createPortal } from 'react-dom';
 import { Button } from '../ui/Button';
@@ -20,7 +21,7 @@ const videoConstraints = {
 
 
 const QrcodeComponent = ({ role }: QrcodeComponentProps) => {
-    const { user, isScanning, isCameraOpen, handleResult, handleQrError, openCamera, closeCamera } = useQrCheckIn()
+    const { user, isScanning, isCameraOpen, cameraError, handleResult, handleQrError, openCamera, closeCamera, closeCameraError } = useQrCheckIn()
 
     useEffect(() => {
         if (!isCameraOpen) return
@@ -66,6 +67,8 @@ const QrcodeComponent = ({ role }: QrcodeComponentProps) => {
                 />,
                 document.body
             )}
+
+            {cameraError && <CameraErrorSheet error={cameraError} onRetry={openCamera} onClose={closeCameraError} />}
         </>
     )
 }

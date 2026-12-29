@@ -10,10 +10,13 @@ interface ScanResult {
     text: string
 }
 
+export type CameraError = 'denied' | 'unavailable'
+
 export function useQrCheckIn() {
     const [user, setUser] = useRecoilState(userState)
     const [isScanning, setIsScanning] = useState(false)
     const [isCameraOpen, setIsCameraOpen] = useState(false)
+    const [cameraError, setCameraError] = useState<CameraError | null>(null)
     const scanLock = useRef(false)
     const requesting = useRef(false)
     const queryClient = useQueryClient()
@@ -66,10 +69,17 @@ export function useQrCheckIn() {
     }
     const handleQrError = (error: unknown) => {
         console.error('QR 카메라 오류', error)
+        setIsCameraOpen(false)
+        setCameraError(error instanceof Error && error.name === 'NotAllowedError' ? 'denied' : 'unavailable')
     }
     const openCamera = () => {
         if (requesting.current) return
+        if (!navigator.mediaDevices) {
+            setCameraError('unavailable')
+            return
+        }
         scanLock.current = false
+        setCameraError(null)
         setIsCameraOpen(true)
     }
     const closeCamera = () => {
@@ -77,5 +87,7 @@ export function useQrCheckIn() {
         setIsCameraOpen(false)
     }
 
-    return { user, isScanning, isCameraOpen, handleResult, handleQrError, openCamera, closeCamera }
+    const closeCameraError = () => setCameraError(null)
+
+    return { user, isScanning, isCameraOpen, cameraError, handleResult, handleQrError, openCamera, closeCamera, closeCameraError }
 }
