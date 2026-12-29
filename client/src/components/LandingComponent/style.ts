@@ -1,12 +1,52 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import tw from "twin.macro";
 
 export const StyledContainer = styled.div`
   ${tw`flex w-full justify-center`}
 `;
 
+const turn = keyframes`
+  from {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+`;
+
+export const StyledCard = styled.div`
+  ${tw`relative isolate w-full max-w-[480px]`}
+`;
+
+export const StyledBorderLight = styled.span`
+  ${tw`absolute -z-10 overflow-hidden`}
+  inset: -2px;
+  border-radius: 26px;
+  container-type: size;
+  background: rgb(229 56 59 / 0.1);
+  filter: drop-shadow(0 0 3px var(--logo)) drop-shadow(0 0 16px var(--logo));
+
+  &::before {
+    ${tw`absolute left-1/2 top-1/2`}
+    content: "";
+    width: 142cqmax;
+    aspect-ratio: 1;
+    background: conic-gradient(transparent 45%, var(--logo) 78% 94%, transparent);
+    animation: ${turn} 3.5s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    background: var(--logo);
+
+    &::before {
+      display: none;
+    }
+  }
+`;
+
 export const StyledBox = styled.div`
-  ${tw`flex w-full max-w-[480px] flex-col gap-4 rounded-3xl bg-surface px-5 py-6 sm:px-10 sm:py-9`}
+  ${tw`flex w-full flex-col gap-4 rounded-3xl bg-surface px-5 py-6 sm:px-10 sm:py-9`}
 `;
 
 export const StyledHeading = styled.div`

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { StyledActions, StyledBox, StyledContainer, StyledHeading, StyledKakaoLoginBtn, StyledSignUpGuide } from './style'
+import { StyledActions, StyledBorderLight, StyledBox, StyledCard, StyledContainer, StyledHeading, StyledKakaoLoginBtn, StyledSignUpGuide } from './style'
 import { RolePicker } from './RolePicker'
 import SignupComponent from './SignupComponent';
 import toast from 'react-hot-toast'
@@ -64,35 +64,38 @@ const LandingComponent = () => {
 
     return (
         <StyledContainer>
-            {
-                signup ? (
-                    <SignupComponent />
-                )
-                    : (
-
-                        <StyledBox>
-                            <StyledHeading>
-                                <h2>로그인</h2>
-                            </StyledHeading>
-                            <Field label="아이디">
-                                <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
-                            </Field>
-                            <Field label="비밀번호">
-                                <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                            </Field>
-                            <RolePicker selectedRole={selectedRole} onChange={handleRadioChage} />
-                            <StyledActions>
-                                <Button disabled={!selectedRole} onClick={handleLogin}>로그인</Button>
-                                <StyledKakaoLoginBtn type="button" onClick={handleKakao}>
-                                    카카오 로그인
-                                </StyledKakaoLoginBtn>
-                            </StyledActions>
-                            <StyledSignUpGuide>
-                                신규 회원이신가요? <button type="button" onClick={hanldeSignup}>가입하기</button>
-                            </StyledSignUpGuide>
-                        </StyledBox>
+            <StyledCard>
+                <StyledBorderLight aria-hidden="true" />
+                {
+                    signup ? (
+                        <SignupComponent />
                     )
-            }
+                        : (
+
+                            <StyledBox>
+                                <StyledHeading>
+                                    <h2>로그인</h2>
+                                </StyledHeading>
+                                <Field label="아이디">
+                                    <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+                                </Field>
+                                <Field label="비밀번호">
+                                    <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                                </Field>
+                                <RolePicker selectedRole={selectedRole} onChange={handleRadioChage} />
+                                <StyledActions>
+                                    <Button disabled={!selectedRole} onClick={handleLogin}>로그인</Button>
+                                    <StyledKakaoLoginBtn type="button" onClick={handleKakao}>
+                                        카카오 로그인
+                                    </StyledKakaoLoginBtn>
+                                </StyledActions>
+                                <StyledSignUpGuide>
+                                    신규 회원이신가요? <button type="button" onClick={hanldeSignup}>가입하기</button>
+                                </StyledSignUpGuide>
+                            </StyledBox>
+                        )
+                }
+            </StyledCard>
         </StyledContainer>
     )
 }
