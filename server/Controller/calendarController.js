@@ -8,6 +8,12 @@ const createPost = async (req, res) => {
   if (!userId) {
     return res.status(401).json({ message: "login required", success: false });
   }
+  if (!workout && !diet) {
+    return res.status(400).json({
+      success: false,
+      message: "운동이나 식단 중 하나는 입력해야 합니다.",
+    });
+  }
   try {
     const newPost = new Calendar({
       date,

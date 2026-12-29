@@ -3,11 +3,9 @@ const mongoose = require('mongoose');
 const calendarSchema = new mongoose.Schema({
     workout: {
         type: String,
-        required: true,
     },
     diet: {
         type: String,
-        required: true,
     },
     date: {
         type: Date,

@@ -51,11 +51,12 @@ const CalendarComponent = () => {
         const map: Record<string, Records> = {}
         data?.calendars.forEach(record => {
             const date = format(new Date(record.date), 'yyyy-MM-dd')
+            const saved = map[date]
 
             map[date] = {
                 date,
-                diet: record.diet,
-                workout: record.workout
+                diet: [saved?.diet, record.diet].filter(Boolean).join('\n'),
+                workout: [saved?.workout, record.workout].filter(Boolean).join('\n')
             }
         })
         return map
@@ -68,12 +69,16 @@ const CalendarComponent = () => {
             toast.error('사용자 정보를 확인할 수 없습니다.')
             return
         }
+        if (!workout.trim() && !diet.trim()) {
+            toast.error('운동이나 식단 중 하나는 적어 주세요.')
+            return
+        }
         const formatDate = format(selectedDate, 'yyyy-MM-dd')
 
         const formData: Records = {
             date: formatDate,
-            workout: workout,
-            diet: diet,
+            workout: workout.trim(),
+            diet: diet.trim(),
         }
       
         addRecord(formData, {

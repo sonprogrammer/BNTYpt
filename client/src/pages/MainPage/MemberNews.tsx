@@ -24,7 +24,7 @@ const formatDay = (value: string) => {
   return format(date, 'M월 d일')
 }
 
-const describeRecord = (workout?: string, diet?: string) => {
+const describeRecord = (workout: boolean, diet: boolean) => {
   if (workout && diet) return '운동과 식단을 모두 적었어요'
   if (workout) return '운동만 적었어요'
   if (diet) return '식단만 적었어요'
@@ -38,7 +38,7 @@ export function MemberNews() {
 
   const note = latest<Note>(notes.data ?? [], item => item.uploadTime)
   const room = latest(chatRooms, item => item.updatedAt)
-  const record = calendar.data?.calendars.find(item => isSameDay(new Date(item.date), new Date()))
+  const records = calendar.data?.calendars.filter(item => isSameDay(new Date(item.date), new Date())) ?? []
 
   return (
     <StyledNewsList aria-label="최근 소식">
@@ -63,7 +63,7 @@ export function MemberNews() {
         to="/calendar"
         Icon={CalendarDays}
         label="오늘 기록"
-        title={calendar.isError ? loadError : describeRecord(record?.workout, record?.diet)}
+        title={calendar.isError ? loadError : describeRecord(records.some(item => item.workout), records.some(item => item.diet))}
         isPending={calendar.isPending}
       />
     </StyledNewsList>
