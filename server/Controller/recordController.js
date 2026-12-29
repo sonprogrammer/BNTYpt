@@ -103,7 +103,7 @@ const deleteMemberRecords = async (req, res) => {
   if (req.user.role !== "trainer") {
     return res
       .status(403)
-      .json({ success: fasle, message: "you dont have a authroization" });
+      .json({ success: false, message: "you dont have a authroization" });
   }
   if (!mongoose.isValidObjectId(noteId)) {
     return res
@@ -138,7 +138,7 @@ const editMemberRecords = async (req, res) => {
   if (req.user.role !== "trainer") {
     return res
       .status(403)
-      .json({ success: fasle, message: "you dont have a authroization" });
+      .json({ success: false, message: "you dont have a authroization" });
   }
   if (!mongoose.isValidObjectId(noteId)) {
     return res

@@ -103,7 +103,7 @@ const getChatRooms = async (req, res) => {
     if (chatRooms.length === 0) {
       return res
         .status(200)
-        .json({ success: true, message: "no chatting room" });
+        .json({ success: true, message: "no chatting room", chatRooms: [] });
     }
 
     const roomsWithNames = await Promise.all(
