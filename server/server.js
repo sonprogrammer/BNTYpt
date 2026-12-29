@@ -2,7 +2,6 @@ const mongoose = require("mongoose");
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-const path = require("path");
 const userRouter = require("./Routes/userRouter");
 const postRouter = require("./Routes/postRouter");
 const cloudinary = require("cloudinary").v2;
@@ -128,8 +127,6 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
-
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api/user", userRouter);
 app.use("/api/posts", postRouter);
