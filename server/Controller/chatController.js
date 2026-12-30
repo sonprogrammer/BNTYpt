@@ -4,6 +4,8 @@ const regularUser = require("../Models/regularUserModel");
 const cloudinary = require("../utils/cloudinary");
 const mongoose = require("mongoose");
 
+const CHECK_IN_GAP_MS = 3 * 60 * 60 * 1000;
+
 const findMember = async (memberId) => {
   return (
     (await regularUser.findById(memberId)) ||
@@ -309,9 +311,52 @@ const addPtCount = async (req, res) => {
   }
 };
 
+const getCheckIn = async (req, res) => {
+  const memberId = req.user.id;
+  const { trainerId } = req.params;
+  if (req.user.role !== "member") {
+    return res
+      .status(403)
+      .json({ success: false, message: "회원만 체크인할 수 있습니다." });
+  }
+  if (!mongoose.isValidObjectId(trainerId)) {
+    return res
+      .status(400)
+      .json({ success: false, message: "유효하지 않은 트레이너 ID입니다." });
+  }
+  try {
+    const [trainer, member, room] = await Promise.all([
+      findMember(trainerId),
+      findMember(memberId),
+      ChatRoom.findOne({ trainerId, memberId }, { lastCheckInAt: 1 }),
+    ]);
+    if (!trainer || trainer.role !== "trainer" || !member) {
+      return res
+        .status(404)
+        .json({ success: false, message: "트레이너를 찾을 수 없습니다." });
+    }
+    const lastCheckInAt = room?.lastCheckInAt;
+    const isRecent =
+      lastCheckInAt && Date.now() - lastCheckInAt.getTime() < CHECK_IN_GAP_MS;
+
+    return res.status(200).json({
+      success: true,
+      trainerName: trainer.name,
+      isConnected: Boolean(room),
+      ptCount: member.ptCount,
+      recentCheckInAt: isRecent ? lastCheckInAt : null,
+    });
+  } catch (error) {
+    console.error("getCheckIn", error);
+    return res
+      .status(500)
+      .json({ success: false, message: "internal server error" });
+  }
+};
+
 const subtractPtCount = async (req, res) => {
   const memberId = req.user?.id;
-  const { trainerId } = req.body;
+  const { trainerId, confirmedCheckInAt } = req.body;
   if (!memberId) {
     return res.status(401).json({ success: false, message: "login required" });
   }
@@ -338,11 +383,43 @@ const subtractPtCount = async (req, res) => {
         .status(404)
         .json({ success: false, message: "회원을 찾을 수 없습니다." });
     }
-    const updatedMember = await member.constructor.findOneAndUpdate(
-      { _id: memberId, role: "member", ptCount: { $gte: 1 } },
-      { $inc: { ptCount: -1 } },
-      { new: true },
+    const checkedInAt = new Date();
+    const allowedCheckIns = [
+      { lastCheckInAt: null },
+      { lastCheckInAt: { $lte: new Date(checkedInAt - CHECK_IN_GAP_MS) } },
+    ];
+    const confirmedDate = new Date(confirmedCheckInAt);
+    if (confirmedCheckInAt && !Number.isNaN(confirmedDate.getTime())) {
+      allowedCheckIns.push({ lastCheckInAt: confirmedDate });
+    }
+    const room = await ChatRoom.findOneAndUpdate(
+      { trainerId, memberId, $or: allowedCheckIns },
+      { $set: { lastCheckInAt: checkedInAt } },
+      { timestamps: false, projection: { lastCheckInAt: 1 } },
     );
+    if (!room) {
+      return res.status(409).json({
+        success: false,
+        code: "RECENT_CHECK_IN",
+        message: "3시간 안에 이미 차감했어요.",
+      });
+    }
+    let updatedMember = null;
+    try {
+      updatedMember = await member.constructor.findOneAndUpdate(
+        { _id: memberId, role: "member", ptCount: { $gte: 1 } },
+        { $inc: { ptCount: -1 } },
+        { new: true },
+      );
+    } finally {
+      if (!updatedMember) {
+        await ChatRoom.updateOne(
+          { _id: room._id, lastCheckInAt: checkedInAt },
+          { $set: { lastCheckInAt: room.lastCheckInAt ?? null } },
+          { timestamps: false },
+        );
+      }
+    }
     if (!updatedMember) {
       return res.status(409).json({
         success: false,
@@ -351,7 +428,7 @@ const subtractPtCount = async (req, res) => {
     }
     return res
       .status(200)
-      .json({ success: true, ptCount: updatedMember.ptCount });
+      .json({ success: true, ptCount: updatedMember.ptCount, checkedInAt });
   } catch (error) {
     console.error("subtractPtCount", error);
     return res
@@ -401,6 +478,7 @@ const getPtCount = async (req, res) => {
 
 module.exports = {
   createChatRoom,
+  getCheckIn,
   getChatRooms,
   sendMessage,
   getMessages,

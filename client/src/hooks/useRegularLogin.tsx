@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { userState, accessTokenState } from "../state/userState";
 import { axiosInstance } from "./useAxiosInterceptor";
+import { getReturnPath } from "../utils/checkIn";
 
 interface RegularLoginParams {
     email: string;
@@ -58,7 +59,7 @@ export const useRegularLogin = () => {
 
             setUser(newUser)
             setAccessToken(data.user.token)
-            navigate('/browse')
+            navigate(getReturnPath())
         },
         onError: (error) => {
             console.error('login failed', error)

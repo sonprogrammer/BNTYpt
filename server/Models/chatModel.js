@@ -17,6 +17,9 @@ const chatSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    lastCheckInAt: {
+        type: Date
+    },
     messages: [{
         sender: {
             type: String,

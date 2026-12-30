@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil"
 import { toast } from "react-hot-toast"
 import { accessTokenState, isAuthLoadingState, isConnectionFailedState, UserState, userState } from "../state/userState"
+import { saveReturnPath } from "../utils/checkIn"
 
 
 
@@ -127,9 +128,14 @@ export const useAxiosInterceptor = () => {
       } catch (error) {
         if (!active || tokenRef.current) return
         clearAuth()
+        const { pathname, search } = window.location
+        const isCheckIn = pathname === '/check-in'
+        if (isCheckIn) saveReturnPath(pathname + search)
         if(!isAuthError(error)){
           console.error('복구 실패',error)
           setIsConnectionFailed(axios.isAxiosError(error) && !error.response)
+        } else if (isCheckIn) {
+          toast('로그인하면 체크인으로 이어져요.')
         }
       } finally {
         if (active) setIsAuthLoading(false)

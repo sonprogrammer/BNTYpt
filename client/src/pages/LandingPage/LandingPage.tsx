@@ -8,6 +8,7 @@ import { useRecoilValue } from 'recoil'
 import { useEffect } from 'react'
 import toast from 'react-hot-toast'
 import { userState } from '../../state/userState'
+import { getReturnPath } from '../../utils/checkIn'
 
 const LandingPage = () => {
   const user = useRecoilValue(userState)
@@ -17,7 +18,7 @@ const navigate = useNavigate()
 useEffect(() => {
   if(user?.name){
     toast.success(`${user?.name} 환영합니다.`)
-      navigate('/browse')
+      navigate(getReturnPath())
   }
 } ,[navigate, user?.name])
 

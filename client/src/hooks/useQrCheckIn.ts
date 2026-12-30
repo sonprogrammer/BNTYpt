@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
-import { useRecoilState } from 'recoil'
+import { useRecoilValue } from 'recoil'
 import toast from 'react-hot-toast'
 import { axiosInstance } from "./useAxiosInterceptor";
 import { userState } from '../state/userState'
 import axios from 'axios';
-import { useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router-dom'
+import { isRecentCheckInError, useCheckIn } from './useCheckIn'
+import { getCheckInPath, getTrainerIdFromQr } from '../utils/checkIn'
 
 interface ScanResult {
     text: string
@@ -13,13 +15,14 @@ interface ScanResult {
 export type CameraError = 'denied' | 'unavailable'
 
 export function useQrCheckIn() {
-    const [user, setUser] = useRecoilState(userState)
+    const user = useRecoilValue(userState)
     const [isScanning, setIsScanning] = useState(false)
     const [isCameraOpen, setIsCameraOpen] = useState(false)
     const [cameraError, setCameraError] = useState<CameraError | null>(null)
     const scanLock = useRef(false)
     const requesting = useRef(false)
-    const queryClient = useQueryClient()
+    const navigate = useNavigate()
+    const { mutateAsync: checkIn } = useCheckIn()
 
     const handleScan = async (trainerId: string) => {
         if (scanLock.current || !trainerId) return
@@ -35,24 +38,16 @@ export function useQrCheckIn() {
             if (data.newlyConnected) {
                 toast.success('트레이너 연결이 완료 되었습니다.')
             } else {
-                const res = await axiosInstance.post<{ ptCount: number }>('/chat/pt/check-in', { trainerId })
-                const ptCount = res.data.ptCount
-                queryClient.setQueryData(
-                    ['userPtCount', user.objectId],
-                    (previous: { success: boolean; message?: string; data?: number } | undefined) => ({
-                        ...previous,
-                        success: true,
-                        data: ptCount
-                    })
-                )
-                setUser(prev => ({
-                    ...prev,
-                    ptCount: res.data.ptCount
-                }))
+                await checkIn({ trainerId })
                 toast.success('수업 시작')
             }
             setIsCameraOpen(false)
         } catch (error) {
+            if (isRecentCheckInError(error)) {
+                setIsCameraOpen(false)
+                navigate(getCheckInPath(trainerId))
+                return
+            }
             console.error('QR 체크인 실패', error)
             const message = axios.isAxiosError<{ message?: string }>(error) ? error.response?.data.message : undefined
             setIsCameraOpen(false)
@@ -64,7 +59,7 @@ export function useQrCheckIn() {
     }
     const handleResult = (result: ScanResult | null) => {
         if (result?.text) {
-            void handleScan(result.text)
+            void handleScan(getTrainerIdFromQr(result.text))
         }
     }
     const handleQrError = (error: unknown) => {

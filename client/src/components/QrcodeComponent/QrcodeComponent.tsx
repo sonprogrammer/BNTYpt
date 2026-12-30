@@ -6,6 +6,7 @@ import { QrReader } from './QrReader';
 import { createPortal } from 'react-dom';
 import { Button } from '../ui/Button';
 import { StyledQrBox } from './style';
+import { getCheckInPath } from '../../utils/checkIn';
 
 const QRCodeCanvas = lazy(() => import('qrcode.react').then(module => ({ default: module.QRCodeCanvas })))
 interface QrcodeComponentProps {
@@ -44,7 +45,7 @@ const QrcodeComponent = ({ role }: QrcodeComponentProps) => {
                 <StyledQrBox>
                     <Suspense fallback={<p role="status">QR을 불러오고 있어요.</p>}>
                         {user.role === 'trainer' && user.objectId ? (
-                            <QRCodeCanvas value={user.objectId} size={272} style={{ width: '100%', height: '100%' }} role="img" aria-label="수업 체크인 QR 코드" />
+                            <QRCodeCanvas value={`${window.location.origin}${getCheckInPath(user.objectId)}`} size={272} style={{ width: '100%', height: '100%' }} role="img" aria-label="수업 체크인 QR 코드" />
                         ) : (
                             <p>로그인 정보를 확인해 주세요.</p>
                         )}

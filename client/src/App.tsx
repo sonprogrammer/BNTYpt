@@ -9,7 +9,7 @@ import { PageLoader } from './components/PageLoader'
 import { LandingPage } from './pages/LandingPage'
 import { LayoutPage } from './pages/LayoutPage'
 import { Route, Routes } from 'react-router-dom'
-import { BodyCheckPageSkeleton, CalendarPageSkeleton, ChatPageSkeleton, ChatRoomPageSkeleton, MainPageSkeleton, NotePageSkeleton } from './skeleton';
+import { BodyCheckPageSkeleton, CalendarPageSkeleton, ChatPageSkeleton, ChatRoomPageSkeleton, CheckInPageSkeleton, MainPageSkeleton, NotePageSkeleton } from './skeleton';
 
 
 
@@ -38,6 +38,9 @@ export const NotePage = lazy(() =>
 );
 export const ChatRoomPage = lazy(() =>
   import('./pages/ChatRoomPage').then(module => ({ default: module.ChatRoomPage }))
+);
+export const CheckInPage = lazy(() =>
+  import('./pages/CheckInPage').then(module => ({ default: module.CheckInPage }))
 );
 
 function App() {
@@ -87,6 +90,11 @@ function App() {
           <Route path='/note' element={
             <PageLoader skeleton={<NotePageSkeleton />}>
               <NotePage />
+            </PageLoader>
+          } />
+          <Route path='/check-in' element={
+            <PageLoader skeleton={<CheckInPageSkeleton />}>
+              <CheckInPage />
             </PageLoader>
           } />
         </Route>

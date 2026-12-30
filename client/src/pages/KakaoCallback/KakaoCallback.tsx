@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react"
 import toast from "react-hot-toast"
 import { axiosInstance } from "../../hooks/useAxiosInterceptor"
 import { LoadingComponent } from "../../components/LoadingComponent"
+import { getReturnPath } from "../../utils/checkIn"
 
 export function KakaoCallbackPage() {
     const navigate = useNavigate()
@@ -37,7 +38,7 @@ export function KakaoCallbackPage() {
                     setAccessToken(userData.token)
                     sessionStorage.removeItem('login-role')
                     toast.success('로그인 성공')
-                    navigate('/browse', { replace: true })
+                    navigate(getReturnPath(), { replace: true })
                 }
             } catch (error) {
                 console.error('카카오로그인 실패', error)
