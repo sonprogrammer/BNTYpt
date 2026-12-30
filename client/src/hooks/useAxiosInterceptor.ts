@@ -24,11 +24,10 @@ export const axiosInstance = axios.create({
 
 interface RefreshRes {
   accessToken: string
-  user?: UserState
+  user: UserState
 }
 
 let refreshPromise: Promise<RefreshRes> | null = null
-let restorePromise: Promise<{ accessToken: string, user: UserState }> | null = null
 
 const refreshAccessToken = () => {
   if (!refreshPromise) {
@@ -42,24 +41,6 @@ const refreshAccessToken = () => {
       })
   }
   return refreshPromise
-}
-
-const restoreSession = () => {
-  if (!restorePromise) {
-    restorePromise = refreshAccessToken()
-      .then(async ({ accessToken, user }) => {
-        if (user?.objectId) return { accessToken, user }
-        const res = await authApi.get<{ user: UserState }>('/user/me', {
-          headers: { Authorization: `Bearer ${accessToken}` }
-        })
-        if (!res.data.user?.objectId) throw new Error('회원 정보가 없습니다.')
-        return { accessToken, user: res.data.user }
-      })
-      .finally(() => {
-        restorePromise = null
-      })
-  }
-  return restorePromise
 }
 
 const isAuthError = (error: unknown) => {
@@ -120,7 +101,7 @@ export const useAxiosInterceptor = () => {
     const initializeAuth = async () => {
       setIsAuthLoading(true)
       try {
-        const data = await restoreSession()
+        const data = await refreshAccessToken()
         if (!active || tokenRef.current) return
         tokenRef.current = data.accessToken
         setAccessToken(data.accessToken)

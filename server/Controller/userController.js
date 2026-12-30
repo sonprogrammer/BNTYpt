@@ -5,42 +5,6 @@ const kakaoUser = require("../Models/kakaoUserModel");
 const jwt = require("jsonwebtoken");
 const bcryptjs = require("bcryptjs");
 
-//*유저정보다시 가져오기
-const getMe = async (req, res) => {
-  const userId = req.user?.id;
-  if (!userId) {
-    return res.status(401).json({ message: "login required", success: false });
-  }
-
-  try {
-    const user =
-      (await regularUser.findById(userId)) ||
-      (await kakaoUser.findById(userId));
-
-    if (!user) {
-      return res.status(404).json({ message: "no user found", success: false });
-    }
-
-    return res.status(200).json({
-      success: true,
-      user: {
-        objectId: user._id,
-        email: user.email,
-        kakaoId: user.kakaoId,
-        name: user.name,
-        role: user.role,
-        ptCount: user.ptCount,
-      },
-    });
-  } catch (error) {
-    console.error("getMe", error);
-    return res.status(500).json({
-      success: false,
-      message: "회원 정보 조회에 실패했습니다.",
-    });
-  }
-};
-
 //*일반 로그인
 const loginRegularUser = async (req, res) => {
   const { role, email, password } = req.body;
@@ -282,7 +246,6 @@ const logout = async (req, res) => {
 };
 
 module.exports = {
-  getMe,
   signupUser,
   checkEmail,
   loginRegularUser,
