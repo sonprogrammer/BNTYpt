@@ -56,7 +56,7 @@ const ChatRoomComponent = () => {
         setInput(e.target.value)
     }
     const handleSendMessage = async () => {
-        if ((!input.trim() && !selectedFile) || !room || !user?.objectId) return
+        if (isSending || (!input.trim() && !selectedFile) || !room || !user?.objectId) return
 
         try {
             await sendMsg({ chatRoomId: room._id, text: input, file: selectedFile })
