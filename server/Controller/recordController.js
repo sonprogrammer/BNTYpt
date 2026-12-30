@@ -3,6 +3,7 @@ const kakaoUser = require("../Models/kakaoUserModel");
 const Record = require("../Models/recordModel");
 const ChatRoom = require("../Models/chatModel");
 const mongoose = require("mongoose");
+const { deleteImages } = require("../utils/deleteImages");
 
 const createRecord = async (req, res) => {
   const userId = req.user.id;
@@ -135,6 +136,7 @@ const deleteMemberRecords = async (req, res) => {
     }
 
     await Record.findByIdAndDelete(noteId);
+    void deleteImages(note.images);
 
     return res.status(200).json({ success: true, message: "success" });
   } catch (error) {

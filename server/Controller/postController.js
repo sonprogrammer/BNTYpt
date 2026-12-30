@@ -2,6 +2,7 @@ const Post = require("../Models/postModel");
 const regularUser = require("../Models/regularUserModel");
 const kakaoUser = require("../Models/kakaoUserModel");
 const mongoose = require("mongoose")
+const { deleteImages } = require("../utils/deleteImages");
 
 const createPost = async (req, res) => {
   const { text, images } = req.body;
@@ -74,6 +75,7 @@ const deletePosts = async (req, res) => {
         .status(404)
         .json({ success: false, message: "there is no photo" });
     }
+    void deleteImages(photo.images);
 
     return res.status(200).json({ success: true, message: "success" })
   } catch (error) {
