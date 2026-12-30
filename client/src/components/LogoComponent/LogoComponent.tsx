@@ -2,6 +2,7 @@
 import { BrandHeader, DesktopLogout, LogoLink } from './style'
 import { useNavigate } from 'react-router-dom'
 import { useResetRecoilState } from 'recoil'
+import toast from 'react-hot-toast'
 
 import { usePostLogout } from '../../hooks/usePostLogout';
 import { useState } from 'react';
@@ -34,6 +35,7 @@ const LogoComponent = () => {
       navigate('/');
     } catch (e) {
       console.error("logout error", e);
+      toast.error('로그아웃하지 못했어요. 다시 시도해 주세요.')
     }
   }
 

@@ -3,6 +3,7 @@ import { lazy } from 'react'
 import './App.css'
 import { LoadingComponent } from './components/LoadingComponent'
 import { NotFoundComponent } from './components/NotFoundComponent'
+import { OfflineNoticeComponent } from './components/OfflineNoticeComponent'
 import { RotateNoticeComponent } from './components/RotateNoticeComponent'
 import { PageLoader } from './components/PageLoader'
 import { LandingPage } from './pages/LandingPage'
@@ -45,6 +46,7 @@ function App() {
   return (
     <>
     <RotateNoticeComponent />
+    <OfflineNoticeComponent />
       <Routes>
         <Route path='/' element={<LandingPage />} />
         

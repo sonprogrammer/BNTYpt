@@ -11,7 +11,7 @@ interface CheckEmailRes {
 const apiUrl = process.env.REACT_APP_API_URL;
 
 const checkEmail = async (email: string): Promise<CheckEmailRes> => {
-    const res = await axios.get<CheckEmailRes>(`${apiUrl}/api/user/check-email?email=${email}`)
+    const res = await axios.get<CheckEmailRes>(`${apiUrl}/api/user/check-email`, { params: { email } })
     return res.data
 }
 

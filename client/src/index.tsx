@@ -11,6 +11,7 @@ import { Toaster } from 'react-hot-toast'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 import { AxiosInterceptor } from './components/AxiosInterceptor';
 import { SocketConnection } from './utils/SocketConnection';
+import { showUpdateNotice } from './components/UpdateNoticeComponent';
 
 
 const root = ReactDOM.createRoot(
@@ -25,6 +26,7 @@ root.render(
         <Toaster
           position="top-center"
           reverseOrder={false}
+          containerStyle={{ top: 'calc(16px + env(safe-area-inset-top))' }}
           toastOptions={{
             style: {
               background: 'var(--raised)',
@@ -45,7 +47,7 @@ root.render(
   </QueryClientProvider>
 );
 
-serviceWorkerRegistration.register();
+serviceWorkerRegistration.register({ onUpdate: showUpdateNotice });
 
 
 

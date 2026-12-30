@@ -34,7 +34,7 @@ const CalendarComponent = () => {
 
 
 
-    const { data } = useGetCalendarRecords()
+    const { data, isPending, isLoadingError } = useGetCalendarRecords()
     const { mutate: addRecord, isPending: isAdding } = useAddCalendarRecord()
 
 
@@ -121,7 +121,13 @@ const CalendarComponent = () => {
                     onNextMonth={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))}
                     onSelectDate={setSelectedDate}
                 />
-                <CalendarDayDetails date={selectedDate} workout={selectedRecord?.workout} diet={selectedRecord?.diet} />
+                <CalendarDayDetails
+                    date={selectedDate}
+                    workout={selectedRecord?.workout}
+                    diet={selectedRecord?.diet}
+                    isPending={isPending}
+                    isError={isLoadingError}
+                />
             </StyledCalendarLayout>
 
             <Sheet

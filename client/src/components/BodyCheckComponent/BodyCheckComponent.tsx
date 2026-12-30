@@ -20,7 +20,7 @@ function BodyCheckComponent({ onAddPhoto }: { onAddPhoto: () => void }) {
   const deleteMutation = useDeletePhoto()
 
   
-  const { data: photos=[], isPending} = useGetBodyCheckPhotos()
+  const { data: photos=[], isPending, isLoadingError } = useGetBodyCheckPhotos()
 
   const handleDelete = (photoId: string) => {
     deleteMutation.mutate(photoId, {
@@ -34,6 +34,14 @@ function BodyCheckComponent({ onAddPhoto }: { onAddPhoto: () => void }) {
   }
 
   if (isPending) return <AlbumSkeleton />
+
+  if (isLoadingError) {
+    return (
+      <p role="alert" className="py-8 text-body text-chalk-muted">
+        사진을 불러오지 못했어요. 잠시 후 다시 방문해 주세요.
+      </p>
+    )
+  }
 
   if (photos.length === 0) {
     return (

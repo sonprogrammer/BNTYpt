@@ -50,7 +50,7 @@ const loginRegularUser = async (req, res) => {
     if (!user) {
       return res
         .status(400)
-        .json({ success: false, message: "User not found" });
+        .json({ success: false, message: "아이디 또는 비밀번호가 맞지 않아요." });
     }
     if (!role) {
       return res
@@ -61,13 +61,13 @@ const loginRegularUser = async (req, res) => {
     if (role !== user.role) {
       return res
         .status(400)
-        .json({ success: false, message: "Role을 다시 확인해주세요!" });
+        .json({ success: false, message: "가입할 때 고른 역할과 달라요. 역할을 다시 확인해 주세요." });
     }
     const isPasswordValid = await bcryptjs.compare(password, user.password);
     if (!isPasswordValid) {
       return res
         .status(400)
-        .json({ success: false, message: "invalid password" });
+        .json({ success: false, message: "아이디 또는 비밀번호가 맞지 않아요." });
     }
 
     const token = jwt.sign(

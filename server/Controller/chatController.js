@@ -148,9 +148,6 @@ const getMessages = async (req, res) => {
         .status(404)
         .json({ success: false, message: "chat room not found" });
     }
-    if (!chatRoom.messages || chatRoom.messages.length === 0) {
-      return res.status(200).json({ success: true, messages: [] });
-    }
 
     const isParticipant =
       String(chatRoom.trainerId) === userId ||
@@ -162,6 +159,11 @@ const getMessages = async (req, res) => {
         message: "dont have authorization",
       });
     }
+
+    if (!chatRoom.messages || chatRoom.messages.length === 0) {
+      return res.status(200).json({ success: true, messages: [] });
+    }
+
     const messages = (chatRoom.messages ?? []).map((msg) => ({
       ...msg.toObject(),
       isMine: String(msg.sender) === userId,

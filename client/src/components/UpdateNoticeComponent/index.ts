@@ -1,0 +1,1 @@
+export { showUpdateNotice } from './UpdateNoticeComponent'

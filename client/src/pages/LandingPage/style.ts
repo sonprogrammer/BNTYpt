@@ -4,6 +4,7 @@ import styled from "styled-components";
 export const StyledContainer = styled.div`
   ${tw`flex justify-center bg-bg text-chalk`}
   min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
 `;
 
 export const StyledLogin = styled.div`

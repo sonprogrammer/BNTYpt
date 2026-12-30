@@ -1,4 +1,5 @@
 
+import axios from "axios";
 import toast from "react-hot-toast";
 import { useSetRecoilState } from "recoil";
 
@@ -61,7 +62,10 @@ export const useRegularLogin = () => {
         },
         onError: (error) => {
             console.error('login failed', error)
-            toast.error('로그인 실패')
+            const message = axios.isAxiosError<{ message?: string }>(error) && error.response?.status === 400
+                ? error.response.data.message
+                : undefined
+            toast.error(message ?? '로그인하지 못했어요. 잠시 후 다시 시도해 주세요.')
         }
     })
 }

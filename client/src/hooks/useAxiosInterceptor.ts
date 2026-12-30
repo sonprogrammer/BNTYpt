@@ -2,7 +2,7 @@ import axios from "axios"
 import { useEffect, useRef } from "react"
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil"
 import { toast } from "react-hot-toast"
-import { accessTokenState, isAuthLoadingState, UserState, userState } from "../state/userState"
+import { accessTokenState, isAuthLoadingState, isConnectionFailedState, UserState, userState } from "../state/userState"
 
 
 
@@ -71,6 +71,7 @@ export const useAxiosInterceptor = () => {
   const setUser = useSetRecoilState(userState)
   const resetUser = useResetRecoilState(userState)
   const setIsAuthLoading = useSetRecoilState(isAuthLoadingState)
+  const setIsConnectionFailed = useSetRecoilState(isConnectionFailedState)
   const tokenRef = useRef(accessToken)
   tokenRef.current = accessToken
 
@@ -128,6 +129,7 @@ export const useAxiosInterceptor = () => {
         clearAuth()
         if(!isAuthError(error)){
           console.error('복구 실패',error)
+          setIsConnectionFailed(axios.isAxiosError(error) && !error.response)
         }
       } finally {
         if (active) setIsAuthLoading(false)
@@ -139,5 +141,5 @@ export const useAxiosInterceptor = () => {
       axiosInstance.interceptors.request.eject(requestInterceptor)
       axiosInstance.interceptors.response.eject(responseInterceptor)
     }
-  }, [setAccessToken, setUser, resetUser, setIsAuthLoading])
+  }, [setAccessToken, setUser, resetUser, setIsAuthLoading, setIsConnectionFailed])
 }

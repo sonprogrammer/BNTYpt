@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { FormEvent, useState } from 'react'
 import { StyledActions, StyledBox, StyledEmail, StyledError, StyledHeading } from './style'
 import { RolePicker } from './RolePicker'
 import { ArrowLeft, Loader2, CheckCircle2, XCircle } from 'lucide-react';
@@ -29,7 +29,12 @@ const SignupComponent = () => {
 
 
 
-    const handleSignup = async () => {
+    const handleSignup = (e: FormEvent) => {
+        e.preventDefault()
+        if (!name.trim() || !password) {
+            toast.error('이름과 비밀번호를 입력해 주세요.')
+            return
+        }
         if (password !== confirmPassword) {
             setPasswordMismatch(true)
             toast.error('비밀번호가 일치하지 않습니다.')
@@ -43,7 +48,7 @@ const SignupComponent = () => {
     }
 
     return (
-        <StyledBox className="signup">
+        <StyledBox as="form" noValidate className="signup" onSubmit={handleSignup}>
             <StyledHeading>
                 <button type="button" aria-label="로그인으로 돌아가기" onClick={handleRefresh}>
                     <ArrowLeft size={24} aria-hidden="true" />
@@ -82,7 +87,7 @@ const SignupComponent = () => {
             )}
             <RolePicker selectedRole={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} />
             <StyledActions>
-                <Button disabled={!isAvailable} onClick={handleSignup}>가입하기</Button>
+                <Button type="submit" disabled={!isAvailable}>가입하기</Button>
             </StyledActions>
         </StyledBox>
     )

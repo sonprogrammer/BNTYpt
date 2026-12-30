@@ -4,6 +4,7 @@ import { StyledArrow, StyledContainer, StyledMessage, StyledPlus, StyledSendEl, 
 import { SendHorizontal, Image as ImageIcon, MessageSquareText, ArrowLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRecoilValue } from 'recoil';
+import toast from 'react-hot-toast'
 
 import { BeatLoader } from 'react-spinners';
 import { useGetChatRoom } from '../../hooks/useGetChatRoom';
@@ -65,6 +66,7 @@ const ChatRoomComponent = () => {
 
         } catch (error) {
             console.error('Error sending message:', error);
+            toast.error('메시지를 보내지 못했어요. 다시 시도해 주세요.')
         }
 
     }

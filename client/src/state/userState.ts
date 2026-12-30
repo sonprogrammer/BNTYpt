@@ -37,3 +37,8 @@ export const isAuthLoadingState = atom<boolean>({
   key: 'isAuthLoadingState',
   default: true
 })
+
+export const isConnectionFailedState = atom<boolean>({
+    key: 'isConnectionFailedState',
+    default: false
+})

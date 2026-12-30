@@ -45,7 +45,8 @@ const LandingComponent = () => {
 
     }
 
-    const handleLogin = async () => {
+    const handleLogin = (e: React.FormEvent) => {
+        e.preventDefault()
         if (!email || !password) {
             toast.error('이메일과 비밀번호를 입력하세요.');
             return;
@@ -72,7 +73,7 @@ const LandingComponent = () => {
                     )
                         : (
 
-                            <StyledBox>
+                            <StyledBox as="form" noValidate onSubmit={handleLogin}>
                                 <StyledHeading>
                                     <h2>로그인</h2>
                                 </StyledHeading>
@@ -84,7 +85,7 @@ const LandingComponent = () => {
                                 </Field>
                                 <RolePicker selectedRole={selectedRole} onChange={handleRadioChage} />
                                 <StyledActions>
-                                    <Button disabled={!selectedRole} onClick={handleLogin}>로그인</Button>
+                                    <Button type="submit" disabled={!selectedRole}>로그인</Button>
                                     <StyledKakaoLoginBtn type="button" onClick={handleKakao}>
                                         카카오 로그인
                                     </StyledKakaoLoginBtn>

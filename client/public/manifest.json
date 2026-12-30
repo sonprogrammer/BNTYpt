@@ -1,52 +1,18 @@
 {
-  "background_color": "#ffffff",
-  "description": "BNTY: 함께 기록하고, 함께 성장하는 공간",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/",
   "name": "BNTY - Be Next To You",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "BNTY - Be Next To You",
+  "short_name": "BNTY",
+  "description": "BNTY: 함께 기록하고, 함께 성장하는 공간",
+  "lang": "ko",
   "start_url": "/",
-  "theme_color": "#8B0000",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17181C",
+  "theme_color": "#17181C",
   "icons": [
-    {
-      "src": "https://bnty.netlify.app/bnty.png",
-      "type": "image/png",
-      "sizes": "1024x1024",
-      "isSquare": true,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 1024,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
-    },
-    {
-      "src": "https://res.cloudinary.com/dqrsksfho/image/upload/v1760434389/sdisstavaqa9pcb1l5o1.png",
-      "type": "image/png",
-      "sizes": "1024x1024",
-      "isSquare": true,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 1024,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
-    },
-    {
-      "src": "https://bnty.netlify.app/favicon.ico",
-      "type": "image/x-icon",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
-    }
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
   ]
 }
