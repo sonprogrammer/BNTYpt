@@ -1,6 +1,7 @@
 
 import { useNavigate } from 'react-router-dom'
-import { LandingComponent } from '../../components'
+import { KakaoInitializer } from '../../components/KakaoLogin/KakaoInitializer'
+import { LandingComponent } from '../../components/LandingComponent'
 import { BrandingSection, StyledContainer, StyledLogin } from './style'
 import { useRecoilValue } from 'recoil'
 
@@ -22,6 +23,7 @@ useEffect(() => {
 
   return (
     <StyledContainer>
+      <KakaoInitializer />
       <StyledLogin>
         <BrandingSection>
           <div className="logo">

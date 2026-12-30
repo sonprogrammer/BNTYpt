@@ -1,4 +1,4 @@
-import { NoteComponent } from '../../components'
+import { NoteComponent } from '../../components/NoteComponent'
 
 const NotePage = () => {
   return (

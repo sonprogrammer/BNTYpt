@@ -1,5 +1,5 @@
 
-import { ChattingBoxComponent } from '../../components'
+import { ChattingBoxComponent } from '../../components/ChattingBoxComponent'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { StyledChatContent } from './style'
 

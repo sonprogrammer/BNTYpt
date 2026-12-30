@@ -13,6 +13,8 @@ interface ReceiveMsg {
     sender: string
     type?: "text" | "media"
     data?: string
+    width?: number
+    height?: number
     readBy?: string[]
 }
 
@@ -44,6 +46,8 @@ export function useChatRealtime(chatRoomId: string | undefined) {
                 isMine: false,
                 type: msg.type ?? 'text',
                 data: msg.data,
+                width: msg.width,
+                height: msg.height,
                 readBy: msg.readBy ?? []
             }
 

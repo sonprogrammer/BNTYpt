@@ -29,7 +29,18 @@ const refreshToken = async (req, res) => {
       { expiresIn: "1h" },
     );
 
-    return res.status(200).json({ success: true, accessToken: newAccessToken});
+    return res.status(200).json({
+      success: true,
+      accessToken: newAccessToken,
+      user: {
+        objectId: user._id,
+        email: user.email,
+        kakaoId: user.kakaoId,
+        name: user.name,
+        role: user.role,
+        ptCount: user.ptCount,
+      },
+    });
   } catch (error) {
     if (error instanceof jwt.JsonWebTokenError || error instanceof jwt.TokenExpiredError) {
       return res.status(401).json({ message: 'invalid refresh token' })

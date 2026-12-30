@@ -21,15 +21,20 @@ export const axiosInstance = axios.create({
 })
 
 
-let refreshPromise: Promise<string> | null = null
+interface RefreshRes {
+  accessToken: string
+  user?: UserState
+}
+
+let refreshPromise: Promise<RefreshRes> | null = null
 let restorePromise: Promise<{ accessToken: string, user: UserState }> | null = null
 
 const refreshAccessToken = () => {
   if (!refreshPromise) {
-    refreshPromise = authApi.post<{ accessToken: string }>('/user/refresh')
+    refreshPromise = authApi.post<RefreshRes>('/user/refresh')
       .then(res => {
         if (!res.data.accessToken) throw new Error('액세스 토큰이 없습니다.')
-        return res.data.accessToken
+        return res.data
       })
       .finally(() => {
         refreshPromise = null
@@ -41,7 +46,8 @@ const refreshAccessToken = () => {
 const restoreSession = () => {
   if (!restorePromise) {
     restorePromise = refreshAccessToken()
-      .then(async accessToken => {
+      .then(async ({ accessToken, user }) => {
+        if (user?.objectId) return { accessToken, user }
         const res = await authApi.get<{ user: UserState }>('/user/me', {
           headers: { Authorization: `Bearer ${accessToken}` }
         })
@@ -92,7 +98,7 @@ export const useAxiosInterceptor = () => {
         }
         originalRequest._retry = true
         try {
-          const token = await refreshAccessToken()
+          const { accessToken: token } = await refreshAccessToken()
 
           if (!active) return Promise.reject(error)
 

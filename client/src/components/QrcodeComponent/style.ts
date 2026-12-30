@@ -1,19 +1,5 @@
 import styled from "styled-components";
 import tw from "twin.macro";
-import QrReader from 'react-qr-scanner';
-
-export const StyledQrReader = styled(QrReader)`
-    ${tw`
-        p-0
-        m-0
-        box-border
-    `}
-    video{
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-`;
 
 export const StyledCameraGuide = styled.ol`
     ${tw`mt-4 flex list-decimal flex-col gap-3 pl-6 text-body text-chalk`}

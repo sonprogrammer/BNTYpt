@@ -30,6 +30,12 @@ export const StyledMessages = styled.div`
     }
 `;
 
+export const StyledChatPhoto = styled.div`
+    ${tw`max-w-full overflow-hidden rounded-2xl bg-surface`}
+
+    img { ${tw`block h-full w-full object-contain`} }
+`;
+
 export const StyledMessage = styled.div<{ $isMine: boolean }>`
     ${tw`flex max-w-full items-end gap-2`}
     max-width: min(84%, 520px);
@@ -47,12 +53,6 @@ export const StyledMessage = styled.div<{ $isMine: boolean }>`
         overflow-wrap: anywhere;
 
         p { ${tw`m-0 whitespace-pre-wrap`} }
-    }
-
-    .media {
-        ${tw`max-w-[280px] overflow-hidden rounded-2xl`}
-
-        img { ${tw`block h-auto max-h-[60dvh] max-w-full object-contain`} }
     }
 
     .status {

@@ -12,6 +12,7 @@ import { useChatRealtime } from '../../hooks/useChatRealtime';
 import { useSendChatMsg } from '../../hooks/useSendChatMsg';
 import { userState } from '../../state/userState';
 import { ChatMessagesSkeleton } from './ChatMessagesSkeleton';
+import { ChatPhoto } from './ChatPhoto';
 import { MessageBox } from './MessageBox';
 
 
@@ -113,9 +114,7 @@ const ChatRoomComponent = () => {
                             )}
                             <div className="content">
                                 {message.type === 'media' && (
-                                    <div className="media">
-                                        <img src={message.data} alt="보낸 사진" />
-                                    </div>
+                                    <ChatPhoto url={message.data} width={message.width} height={message.height} />
                                 )}
                                 {message.text?.trim() && (
                                     <div className="bubble">

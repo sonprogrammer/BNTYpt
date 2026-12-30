@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { Camera } from 'lucide-react'
-import { PostForm } from '../../components'
+import { PostForm } from '../../components/PostForm'
 import { Button } from '../../components/ui/Button'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { AlbumSkeleton } from '../../components/BodyCheckComponent/AlbumSkeleton'

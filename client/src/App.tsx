@@ -1,13 +1,14 @@
 /* eslint-disable */
 import { lazy } from 'react'
 import './App.css'
-import { LoadingComponent, NotFoundComponent, RotateNoticeComponent } from './components'
+import { LoadingComponent } from './components/LoadingComponent'
+import { NotFoundComponent } from './components/NotFoundComponent'
+import { RotateNoticeComponent } from './components/RotateNoticeComponent'
 import { PageLoader } from './components/PageLoader'
 import { LandingPage } from './pages/LandingPage'
 import { LayoutPage } from './pages/LayoutPage'
 import { Route, Routes } from 'react-router-dom'
 import { BodyCheckPageSkeleton, CalendarPageSkeleton, ChatPageSkeleton, ChatRoomPageSkeleton, MainPageSkeleton, NotePageSkeleton } from './skeleton';
-import { KakaoInitializer } from './components/KakaoLogin/KakaoInitializer';
 
 
 
@@ -43,7 +44,6 @@ function App() {
 
   return (
     <>
-    <KakaoInitializer />
     <RotateNoticeComponent />
       <Routes>
         <Route path='/' element={<LandingPage />} />

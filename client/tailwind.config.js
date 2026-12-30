@@ -23,7 +23,7 @@ export default {
         logo: "var(--logo)",
       },
       fontFamily: {
-        sans: ['"Pretendard Variable"', "-apple-system", '"Apple SD Gothic Neo"', "sans-serif"],
+        sans: ["-apple-system", '"Apple SD Gothic Neo"', "sans-serif"],
       },
       fontSize: {
         title: ["clamp(28px, 3.2vw, 36px)", { lineHeight: "1.25", letterSpacing: "-0.02em", fontWeight: "800" }],

@@ -33,8 +33,10 @@ const getGuide = (error: CameraError) => {
   return {
     title: '카메라를 켤 수 없어요',
     steps: [
+      '인터넷 연결을 확인해 주세요.',
       '카메라를 쓰고 있는 다른 앱이 있으면 닫고 다시 시도해 주세요.',
       '카카오톡 같은 앱 안에서 열었다면 Safari나 Chrome에서 BNTY를 열어 주세요.',
+      '그래도 안 되면 BNTY를 닫았다가 다시 열어 주세요.',
     ],
   }
 }

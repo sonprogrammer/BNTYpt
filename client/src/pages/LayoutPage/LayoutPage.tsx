@@ -1,5 +1,6 @@
 
-import { LogoComponent, NavbarComponent } from '../../components'
+import { LogoComponent } from '../../components/LogoComponent'
+import { NavbarComponent } from '../../components/NavbarComponent'
 import { Navigate, Outlet, useMatch } from 'react-router-dom'
 import { useRecoilValue } from 'recoil'
 import { isAuthLoadingState, userState } from '../../state/userState'

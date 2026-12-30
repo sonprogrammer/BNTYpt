@@ -99,6 +99,8 @@ const chatSocket = (io) => {
           sender: userId,
           type: message.type,
           data: message.data,
+          width: message.width,
+          height: message.height,
           readBy: [userId],
           chatRoomId: String(room._id),
           timestamp: message.timestamp,

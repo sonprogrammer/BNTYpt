@@ -33,6 +33,12 @@ const chatSchema = new mongoose.Schema({
         data: {
             type: String
         },
+        width: {
+            type: Number
+        },
+        height: {
+            type: Number
+        },
         fileName: {
             type: String
         },

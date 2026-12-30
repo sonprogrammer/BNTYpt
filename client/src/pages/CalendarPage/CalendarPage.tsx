@@ -1,5 +1,5 @@
 
-import { CalendarComponent } from '../../components'
+import { CalendarComponent } from '../../components/CalendarComponent'
 
 const CalendarPage = () => {
   return (

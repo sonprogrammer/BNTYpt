@@ -1,7 +1,7 @@
-import { Suspense } from "react";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { StyledQrReader } from "./style";
 import type { ComponentProps } from 'react'
+import type StyledQrReader from './StyledQrReader'
 
 type QrReaderProps = ComponentProps<typeof StyledQrReader>
 
@@ -15,6 +15,16 @@ interface QrScannerModalProps {
 
 
 export function QrReader({closeCamera, isScanning, handleQrError, handleResult, videoConstraints}: QrScannerModalProps) {
+    const [Scanner, setScanner] = useState<typeof StyledQrReader | null>(null)
+
+    useEffect(() => {
+        let isOpen = true
+        import('./StyledQrReader')
+            .then(module => { if (isOpen) setScanner(() => module.default) })
+            .catch(error => { if (isOpen) handleQrError?.(error) })
+        return () => { isOpen = false }
+    }, [handleQrError])
+
     return (
         <div
             role="dialog"
@@ -40,18 +50,18 @@ export function QrReader({closeCamera, isScanning, handleQrError, handleResult, 
 
             <div className="relative min-h-0 flex-1 overflow-hidden bg-black [container-type:size]">
                 <div className="absolute inset-0 [&>div]:!h-full [&>div]:!w-full [&_video]:!h-full [&_video]:!w-full [&_video]:!object-cover">
-                    <Suspense fallback={
-                        <div className="flex h-full items-center justify-center text-body text-chalk-muted">
-                            카메라를 준비하고 있어요.
-                        </div>
-                    }>
-                        <StyledQrReader
+                    {Scanner ? (
+                        <Scanner
                             onScan={handleResult}
                             delay={500}
                             onError={handleQrError}
                             constraints={videoConstraints}
                         />
-                    </Suspense>
+                    ) : (
+                        <div role="status" className="flex h-full items-center justify-center text-body text-chalk-muted">
+                            카메라를 준비하고 있어요.
+                        </div>
+                    )}
                 </div>
 
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">

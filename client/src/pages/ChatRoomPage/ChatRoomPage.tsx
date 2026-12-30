@@ -1,5 +1,5 @@
 
-import { ChatRoomComponent } from '../../components'
+import { ChatRoomComponent } from '../../components/ChatRoomComponent'
 import { StyledChatRoomContent } from './style'
 
 const ChatRoomPage = () => {

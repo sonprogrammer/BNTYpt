@@ -8,7 +8,7 @@ import { MemberHome } from './MemberHome'
 import { TrainerHome } from './TrainerHome'
 
 const AddMemeberComponent = lazy(() => import('./AddMemeberComponent'))
-const QrcodeComponent = lazy(() => import('../../components').then(module => ({ default: module.QrcodeComponent })))
+const QrcodeComponent = lazy(() => import('../../components/QrcodeComponent').then(module => ({ default: module.QrcodeComponent })))
 
 const MainPage = () => {
   const [addMemeber, setAddMember] = useState<boolean>(false)

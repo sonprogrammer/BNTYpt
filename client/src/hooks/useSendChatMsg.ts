@@ -4,6 +4,7 @@ import { ChatMsg } from "./useGetChatMsgs";
 import socket from "../socket";
 import { useRecoilValue } from "recoil";
 import { userState } from "../state/userState";
+import { getImageSize } from "../utils/getImageSize";
 
 
 interface SendMSgParams {
@@ -19,6 +20,8 @@ interface SendMsgRes {
         sender: string
         type: 'text' | 'media'
         data?: string
+        width?: number
+        height?: number
         readBy?: string[]
         timestamp: string
     }
@@ -43,6 +46,7 @@ const uploadMedia = async (file: File): Promise<string> => {
 
 const sendChatMsg = async ({ chatRoomId, text, file }: SendMSgParams): Promise<ChatMsg> => {
     const mediaUrl = file ? await uploadMedia(file) : undefined
+    const imageSize = file ? await getImageSize(file) : undefined
 
     const res = await axiosInstance.post<SendMsgRes>(`/chat/send`,
         {
@@ -50,6 +54,7 @@ const sendChatMsg = async ({ chatRoomId, text, file }: SendMSgParams): Promise<C
             message: text,
             type: mediaUrl ? 'media' : 'text',
             data: mediaUrl,
+            ...imageSize,
         })
 
     if (!res.data.success) {
@@ -64,6 +69,8 @@ const sendChatMsg = async ({ chatRoomId, text, file }: SendMSgParams): Promise<C
         isMine: true,
         type: savedMsg.type,
         data: savedMsg.data,
+        width: savedMsg.width,
+        height: savedMsg.height,
         readBy: savedMsg.readBy ?? []
     }
     socket.emit("sendMessage", {

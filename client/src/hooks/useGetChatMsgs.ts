@@ -9,6 +9,8 @@ export interface ChatMsg {
     isMine: boolean
     type: 'text' | 'media'
     data?: string;
+    width?: number
+    height?: number
     readBy: string[]
 }
 
@@ -19,6 +21,8 @@ interface MsgData{
     isMine: boolean
     type?:'text' | 'media'
     data?: string;
+    width?: number
+    height?: number
     readBy?: string[]
 }
 
@@ -36,6 +40,8 @@ const getChatMsgs = async(chatRoomId: string): Promise<ChatMsg[]> =>{
     isMine: msg.isMine,
     type: msg.type ?? 'text',
     data: msg.data,
+    width: msg.width,
+    height: msg.height,
     readBy: msg.readBy ?? []
   }))
 }

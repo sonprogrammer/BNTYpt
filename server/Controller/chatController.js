@@ -200,7 +200,7 @@ const uploadFile = async (req, res) => {
 };
 
 const sendMessage = async (req, res) => {
-  const { chatRoomId, message, type, data } = req.body;
+  const { chatRoomId, message, type, data, width, height } = req.body;
   const userId = req.user.id;
   if (!userId) {
     return res
@@ -232,6 +232,8 @@ const sendMessage = async (req, res) => {
       type: type || "text",
       message: message || null,
       data: data || null,
+      width,
+      height,
       readBy: [userId],
       timestamp: new Date(),
     };
